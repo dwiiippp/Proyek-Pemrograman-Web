@@ -1,0 +1,226 @@
+
+{{define "content"}}
+<div class="payroll-preview">
+
+  <!-- HEADER PERIODE -->
+  <section class="payroll-preview-header">
+    <div class="payroll-preview-header__main">
+      <span class="payroll-preview-eyebrow">MANAJEMEN PENGGAJIAN</span>
+
+      <h1 class="payroll-preview-title">
+        Pratinjau Penggajian
+        <span>— {{.Data.Pratinjau.Periode.JenisPeriode}}</span>
+      </h1>
+
+      <p class="payroll-preview-description">
+        Periksa rincian perhitungan gaji pekerja sebelum melakukan konfirmasi dan penutupan periode.
+      </p>
+    </div>
+
+    <div class="payroll-preview-status">
+      <span class="payroll-preview-status__dot"></span>
+      {{.Data.Pratinjau.Periode.Status}}
+    </div>
+
+    <div class="payroll-preview-meta">
+      <div class="payroll-preview-meta__item">
+        <span class="payroll-preview-meta__label">Tanggal Mulai</span>
+        <strong>{{tanggal .Data.Pratinjau.Periode.TanggalMulai}}</strong>
+      </div>
+
+      <div class="payroll-preview-meta__item">
+        <span class="payroll-preview-meta__label">Tanggal Selesai</span>
+        <strong>{{tanggal .Data.Pratinjau.Periode.TanggalSelesai}}</strong>
+      </div>
+    </div>
+
+    <div class="payroll-preview-header__actions">
+      <a href="/admin/penggajian"
+         class="payroll-preview-btn payroll-preview-btn--secondary">
+        <span aria-hidden="true">←</span>
+        Kembali ke Daftar Periode
+      </a>
+
+      <a href="/admin/periode/{{.Data.Pratinjau.Periode.ID}}"
+         class="payroll-preview-btn payroll-preview-btn--secondary">
+        Detail Validasi Harian
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PERINGATAN VALIDASI -->
+  {{if .Data.Pratinjau.Kesalahan}}
+  <section class="payroll-preview-alert" role="alert">
+    <div class="payroll-preview-alert__icon">!</div>
+
+    <div class="payroll-preview-alert__content">
+      <h3>Validasi Periode Belum Lengkap</h3>
+
+      <p>
+        Periode belum memenuhi persyaratan untuk dikonfirmasi.
+        Selesaikan pemeriksaan berikut terlebih dahulu:
+      </p>
+
+      <ul>
+        {{range .Data.Pratinjau.Kesalahan}}
+        <li>{{.}}</li>
+        {{end}}
+      </ul>
+
+      <a href="/admin/validasi"
+         class="payroll-preview-alert__link">
+        Buka Halaman Validasi Presensi →
+      </a>
+    </div>
+  </section>
+  {{end}}
+
+  <!-- RINCIAN GAJI -->
+  <section class="payroll-preview-card">
+
+    <div class="payroll-preview-card__header">
+      <div>
+        <span class="payroll-preview-eyebrow">HASIL PERHITUNGAN</span>
+        <h2>Rincian Gaji Pekerja</h2>
+        <p>
+          Rincian penerimaan, potongan, dan koreksi gaji setiap pekerja.
+        </p>
+      </div>
+    </div>
+
+    {{if .Data.Pratinjau.Items}}
+
+    <div class="payroll-preview-table-wrap">
+      <table class="payroll-preview-table">
+        <thead>
+          <tr>
+            <th>NIK</th>
+            <th>Nama Pekerja</th>
+            <th class="is-center">Hadir</th>
+            <th>Gaji Pokok</th>
+            <th>Pot. Telat</th>
+            <th>Lembur</th>
+            <th>Proporsional</th>
+            <th>Koreksi</th>
+            <th>Gaji Kotor</th>
+            <th>Pot. Kasbon</th>
+            <th class="is-net">Gaji Bersih</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {{range .Data.Pratinjau.Items}}
+          <tr>
+            <td class="payroll-preview-table__nik">
+              {{.Pekerja.NIK}}
+            </td>
+
+            <td class="payroll-preview-table__name">
+              {{.Pekerja.Nama}}
+            </td>
+
+            <td class="is-center">
+              {{.JumlahHariHadir}}
+            </td>
+
+            <td>{{rupiah .GajiPokok}}</td>
+            <td>{{rupiah .PotonganTerlambat}}</td>
+            <td>{{rupiah .UpahLembur}}</td>
+            <td>{{rupiah .PenyesuaianProporsional}}</td>
+
+            <td class="payroll-preview-table__correction">
+              {{rupiah .TotalKoreksi}}
+            </td>
+
+            <td class="payroll-preview-table__gross">
+              {{rupiah .GajiKotor}}
+            </td>
+
+            <td>{{rupiah .PotonganKasbon}}</td>
+
+            <td class="payroll-preview-table__net">
+              <strong>{{rupiah .GajiBersih}}</strong>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <th colspan="8" class="payroll-preview-table__total-label">
+              TOTAL PENGGAJIAN
+            </th>
+
+            <th>{{rupiah .Data.Pratinjau.TotalGajiKotor}}</th>
+
+            <th>{{rupiah .Data.Pratinjau.TotalPotonganKasbon}}</th>
+
+            <th class="payroll-preview-table__total-net">
+              {{rupiah .Data.Pratinjau.TotalGajiBersih}}
+            </th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    {{else}}
+
+    <div class="payroll-preview-empty">
+      <div class="payroll-preview-empty__icon">—</div>
+      <h3>Belum Ada Data Penggajian</h3>
+      <p>
+        Tidak ada data gaji pekerja untuk ditampilkan pada periode ini.
+      </p>
+    </div>
+
+    {{end}}
+  </section>
+
+  <!-- KONFIRMASI PENGGAJIAN -->
+  {{if .Data.Pratinjau.BisaDikonfirmasi}}
+  <section class="payroll-preview-confirm">
+    <div class="payroll-preview-confirm__content">
+      <span class="payroll-preview-eyebrow">TAHAP AKHIR</span>
+
+      <h2>Konfirmasi dan Tutup Periode</h2>
+
+      <p>
+        Konfirmasi akan menyimpan seluruh hasil penggajian,
+        mencatat potongan kasbon berdasarkan FIFO,
+        memperbarui sisa kasbon, dan menutup periode
+        secara permanen dalam satu transaksi.
+      </p>
+    </div>
+
+    <form
+      class="payroll-preview-confirm__form"
+      method="POST"
+      action="/admin/penggajian/{{.Data.Pratinjau.Periode.ID}}/konfirmasi">
+
+      <div class="payroll-preview-confirm__field">
+        <label for="tanggal_pembayaran">
+          Tanggal Pembayaran
+        </label>
+
+        <input
+          type="date"
+          id="tanggal_pembayaran"
+          name="tanggal_pembayaran"
+          value="{{.Data.TanggalPembayaranDefault}}"
+          required>
+      </div>
+
+      <button
+        class="payroll-preview-btn payroll-preview-btn--primary"
+        type="submit">
+        Konfirmasi &amp; Tutup Periode
+        <span aria-hidden="true">→</span>
+      </button>
+
+    </form>
+  </section>
+  {{end}}
+
+</div>
+{{end}}

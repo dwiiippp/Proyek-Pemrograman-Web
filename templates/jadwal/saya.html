@@ -1,0 +1,100 @@
+{{define "content"}}
+
+<div class="jadwal-page">
+
+  <header class="page-header jadwal-page-head jadwal-page-head--worker">
+
+    <div class="jadwal-page-head__content">
+      <h1>{{.Title}}</h1>
+      <p>Informasi jadwal dan waktu kerja Anda.</p>
+    </div>
+
+  </header>
+
+  <section class="card jadwal-list-card">
+
+    <div class="jadwal-section-head">
+      <div>
+        <h2>Jadwal Kerja Saya</h2>
+        <p>Daftar tanggal dan shift kerja yang telah ditentukan.</p>
+      </div>
+    </div>
+
+    {{if .Data.Jadwal}}
+
+    <div class="integration-table-wrap jadwal-table-wrap">
+
+      <table class="integration-table jadwal-table jadwal-table--worker">
+
+        <thead>
+          <tr>
+            <th scope="col">Tanggal</th>
+            <th scope="col">Shift</th>
+            <th scope="col">Jam Masuk</th>
+            <th scope="col">Jam Keluar</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {{range .Data.Jadwal}}
+
+          <tr>
+
+            <td data-label="Tanggal">
+              <span class="jadwal-date">
+                {{.TanggalJadwal.Format "02-01-2006"}}
+              </span>
+            </td>
+
+            <td data-label="Shift">
+              <span class="jadwal-shift-badge">
+                {{.NamaShift}}
+              </span>
+            </td>
+
+            <td data-label="Jam Masuk">
+              <span class="jadwal-time">
+                {{.JamMasuk}}
+              </span>
+            </td>
+
+            <td data-label="Jam Keluar">
+              <span class="jadwal-time">
+                {{.JamKeluar}}
+              </span>
+            </td>
+
+          </tr>
+
+          {{end}}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    {{else}}
+
+    <div class="jadwal-empty">
+
+      <span class="jadwal-empty__icon" aria-hidden="true">
+        ▦
+      </span>
+
+      <strong>Belum Ada Jadwal Kerja</strong>
+
+      <p>
+        Jadwal kerja yang telah ditentukan akan ditampilkan di sini.
+      </p>
+
+    </div>
+
+    {{end}}
+
+  </section>
+
+</div>
+
+{{end}}

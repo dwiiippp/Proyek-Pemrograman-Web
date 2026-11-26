@@ -1,0 +1,120 @@
+{{define "content"}}
+<div class="presensi-page">
+
+  <header class="page-header presensi-page-header">
+
+    <div>
+      <h1 class="page-header__title">Riwayat Presensi</h1>
+      <p class="page-greeting__date">
+        PORTAL PEKERJA &middot; CATATAN KEHADIRAN
+      </p>
+    </div>
+
+    <a class="btn btn--emerald presensi-header-button"
+       href="/pekerja/absensi">
+      Input Presensi
+    </a>
+
+  </header>
+
+  <section class="card presensi-history-card">
+
+    <div class="card__header">
+      <h2 class="card__title card__title--slate">
+        Riwayat Kehadiran
+      </h2>
+    </div>
+
+    {{if .Data.Riwayat}}
+
+    <div class="table-responsive presensi-history-wrap">
+
+      <table class="data-table presensi-history-table">
+
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Shift</th>
+            <th>Masuk</th>
+            <th>Keluar</th>
+            <th>Terlambat</th>
+            <th>Lembur</th>
+            <th>Status</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {{range .Data.Riwayat}}
+
+          <tr>
+
+            <td data-label="Tanggal">
+              {{tanggal .Tanggal}}
+            </td>
+
+            <td data-label="Shift">
+              {{.NamaShift}}
+            </td>
+
+            <td data-label="Jam Masuk">
+              {{.JamMasukAktual.Format "15:04"}}
+            </td>
+
+            <td data-label="Jam Keluar">
+              {{.JamKeluarAktual.Format "15:04"}}
+            </td>
+
+            <td data-label="Terlambat">
+              {{if .MenitTerlambat.Valid}}
+                {{.MenitTerlambat.Int64}} menit
+              {{else}}
+                -
+              {{end}}
+            </td>
+
+            <td data-label="Lembur">
+              {{if .JamLembur.Valid}}
+                {{.JamLembur.Decimal}} jam
+              {{else}}
+                -
+              {{end}}
+            </td>
+
+            <td data-label="Status">
+              <span class="badge badge--pill badge--neutral">
+                {{.Status}}
+              </span>
+            </td>
+
+            <td data-label="Catatan" class="presensi-note-cell">
+              {{if .Catatan.Valid}}
+                {{.Catatan.String}}
+              {{else}}
+                -
+              {{end}}
+            </td>
+
+          </tr>
+
+          {{end}}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    {{else}}
+
+    <div class="integration-empty">
+      Belum ada riwayat presensi.
+    </div>
+
+    {{end}}
+
+  </section>
+
+</div>
+{{end}}

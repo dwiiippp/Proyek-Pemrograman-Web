@@ -1,0 +1,47 @@
+
+{{define "content"}}
+<div class="card">
+  <h2>{{.Title}}</h2>
+
+  <div class="upah-page-actions">
+    <a
+      href="/admin/pekerja/{{.Data.PekerjaID}}/upah/baru"
+      class="worker-button worker-button--primary"
+    >
+      + Tambah Riwayat Upah
+    </a>
+
+    <a
+      href="/admin/pekerja/{{.Data.PekerjaID}}"
+      class="worker-button worker-button--secondary"
+    >
+      Kembali ke Detail Pekerja
+    </a>
+  </div>
+
+  {{if .Data.Records}}
+  <div class="integration-table-wrap integration-table-wrap--compact">
+  <table class="integration-table integration-table--compact">
+    <thead>
+      <tr>
+        <th>Tanggal Berlaku</th>
+        <th>Nominal Gaji</th>
+        <th>Tanggal Dicatat</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Data.Records}}
+      <tr>
+        <td>{{.TanggalBerlaku.Format "02-01-2006"}}</td>
+        <td>Rp {{printf "%.2f" .NominalGaji}}</td>
+        <td>{{.CreatedAt.Format "02-01-2006 15:04"}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+  {{else}}
+  <p>Belum ada riwayat upah untuk pekerja ini.</p>
+  {{end}}
+</div>
+{{end}}

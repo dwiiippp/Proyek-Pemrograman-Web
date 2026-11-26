@@ -1,0 +1,148 @@
+{{define "content"}}
+
+<div class="jadwal-page">
+
+  <header class="jadwal-page-head">
+
+    <div class="jadwal-page-head__content">
+      <h1>{{.Title}}</h1>
+      <p>Kelola pembagian jadwal kerja seluruh pekerja.</p>
+    </div>
+
+    <a href="/admin/jadwal/baru"
+       class="jadwal-button jadwal-button--primary jadwal-add-button">
+      <span aria-hidden="true">+</span>
+      Tambah Jadwal
+    </a>
+
+  </header>
+
+  <section class="card jadwal-list-card">
+
+    <div class="jadwal-section-head">
+
+      <div>
+        <h2>Jadwal Mingguan</h2>
+        <p>Daftar jadwal kerja berdasarkan periode minggu.</p>
+      </div>
+
+      <div class="jadwal-period">
+        <span>Periode</span>
+        <strong>
+          {{.Data.AwalMinggu.Format "02-01-2006"}}
+          -
+          {{.Data.AkhirMinggu.Format "02-01-2006"}}
+        </strong>
+      </div>
+
+    </div>
+
+    {{if .Data.Jadwal}}
+
+    <div class="integration-table-wrap jadwal-table-wrap">
+
+      <table class="integration-table jadwal-table">
+
+        <thead>
+          <tr>
+            <th scope="col">Tanggal</th>
+            <th scope="col">NIK</th>
+            <th scope="col">Nama Pekerja</th>
+            <th scope="col">Shift</th>
+            <th scope="col">Jam Masuk</th>
+            <th scope="col">Jam Keluar</th>
+            <th scope="col">Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {{range .Data.Jadwal}}
+
+          <tr>
+
+            <td data-label="Tanggal">
+              <span class="jadwal-date">
+                {{.TanggalJadwal.Format "02-01-2006"}}
+              </span>
+            </td>
+
+            <td data-label="NIK">
+              <span class="jadwal-nik">
+                {{.NIK}}
+              </span>
+            </td>
+
+            <td data-label="Nama Pekerja">
+              <strong class="jadwal-worker-name">
+                {{.NamaPekerja}}
+              </strong>
+            </td>
+
+            <td data-label="Shift">
+              <span class="jadwal-shift-badge">
+                {{.NamaShift}}
+              </span>
+            </td>
+
+            <td data-label="Jam Masuk">
+              <span class="jadwal-time">
+                {{.JamMasuk}}
+              </span>
+            </td>
+
+            <td data-label="Jam Keluar">
+              <span class="jadwal-time">
+                {{.JamKeluar}}
+              </span>
+            </td>
+
+            <td data-label="Aksi">
+              <div class="jadwal-actions">
+                <a
+                  href="/admin/jadwal/{{.ID}}/edit"
+                  class="jadwal-action-button"
+                >
+                  Edit
+                </a>
+              </div>
+            </td>
+
+          </tr>
+
+          {{end}}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    {{else}}
+
+    <div class="jadwal-empty">
+
+      <span class="jadwal-empty__icon" aria-hidden="true">
+        ▦
+      </span>
+
+      <strong>Belum Ada Jadwal Kerja</strong>
+
+      <p>
+        Belum ada jadwal yang dibuat pada periode minggu ini.
+      </p>
+
+      <a href="/admin/jadwal/baru"
+         class="jadwal-button jadwal-button--primary">
+        + Tambah Jadwal
+      </a>
+
+    </div>
+
+    {{end}}
+
+  </section>
+
+</div>
+
+{{end}}

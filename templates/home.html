@@ -1,0 +1,86 @@
+{{define "content"}}
+{{if .User.IsAdmin}}
+<header class="dash-header">
+  <div>
+    <p class="dash-breadcrumb"><span class="dash-breadcrumb__accent">KMJ</span> / Portal Manajemen</p>
+    <h1 class="dash-title">Dashboard Operasional</h1>
+    <p class="dash-subtitle">Ringkasan status presensi dan periode penggajian Konveksi Mitra Jaya.</p>
+  </div>
+</header>
+
+<section class="dash-kpi-grid" aria-label="Ringkasan operasional">
+  <article class="dash-kpi dash-kpi--ice">
+    <div class="dash-kpi__top">
+      <p class="dash-kpi__label">Presensi Menunggu Validasi</p>
+      <span class="dash-kpi__icon dash-kpi__icon--ice" aria-hidden="true">✓</span>
+    </div>
+    <div class="dash-kpi__num-row"><strong class="dash-kpi__num">{{.Data.PresensiMenunggu}}</strong><span class="dash-kpi__unit">data</span></div>
+    <p class="dash-kpi__foot"><a href="/admin/validasi">Buka validasi presensi</a></p>
+  </article>
+  <article class="dash-kpi dash-kpi--mint">
+    <div class="dash-kpi__top">
+      <p class="dash-kpi__label">Periode Gaji Terbuka</p>
+      <span class="dash-kpi__icon dash-kpi__icon--mint" aria-hidden="true">▣</span>
+    </div>
+    <div class="dash-kpi__num-row"><strong class="dash-kpi__num dash-kpi__num--teal">{{.Data.PeriodeTerbuka}}</strong><span class="dash-kpi__unit">periode</span></div>
+    <p class="dash-kpi__foot"><a href="/admin/periode">Kelola periode gaji</a></p>
+  </article>
+</section>
+
+<section class="admin-card">
+  <div class="admin-card__header">
+    <div>
+      <h2 class="admin-card__title">Akses Cepat</h2>
+      <p class="admin-card__subtitle">Pilih modul untuk melanjutkan pekerjaan administrasi.</p>
+    </div>
+  </div>
+  <div class="integration-shortcuts">
+    <a class="integration-shortcut" href="/admin/pekerja"><strong>Data Pekerja</strong><span>Kelola identitas pekerja, status, dan riwayat upah.</span></a>
+    <a class="integration-shortcut" href="/admin/validasi"><strong>Absensi &amp; Validasi</strong><span>Periksa presensi harian dan tutup tanggal setelah validasi.</span></a>
+    <a class="integration-shortcut" href="/admin/kasbon"><strong>Kasbon</strong><span>Lihat pengajuan, sisa, dan status kasbon pekerja.</span></a>
+    <a class="integration-shortcut" href="/admin/penggajian"><strong>Proses Penggajian</strong><span>Pratinjau hasil penggajian dan proses penutupan periode.</span></a>
+  </div>
+</section>
+{{else}}
+<header class="page-greeting">
+  <div>
+    <p class="page-greeting__date">PORTAL PEKERJA · KONVEKSI MITRA JAYA</p>
+    <h1 class="page-greeting__title">Selamat datang, <strong>{{.User.Nama}}</strong></h1>
+    <p>Berikut ringkasan jadwal kerja dan akses layanan pekerja.</p>
+  </div>
+</header>
+
+<section class="dashboard-cards">
+  <article class="info-card">
+    <div class="info-card__top">
+      <div class="info-card__header">
+        <h2 class="info-card__heading">Jadwal Hari Ini</h2>
+        <span class="badge badge--emerald">Jadwal</span>
+      </div>
+    </div>
+    {{if .Data.JadwalHariIni}}
+    <dl class="detail-list">
+      <div class="detail-list__row"><dt class="detail-list__term">Shift</dt><dd class="detail-list__val">{{.Data.JadwalHariIni.NamaShift}}</dd></div>
+      <div class="detail-list__row"><dt class="detail-list__term">Jam Masuk</dt><dd class="detail-list__val">{{.Data.JadwalHariIni.JamMasuk}}</dd></div>
+      <div class="detail-list__row"><dt class="detail-list__term">Jam Keluar</dt><dd class="detail-list__val">{{.Data.JadwalHariIni.JamKeluar}}</dd></div>
+    </dl>
+    {{else}}
+    <p class="integration-empty">Belum ada jadwal kerja untuk hari ini.</p>
+    {{end}}
+    <div class="info-card__footer"><a class="info-card__link" href="/pekerja/jadwal">Lihat jadwal saya →</a></div>
+  </article>
+
+  <article class="info-card">
+    <div class="info-card__top">
+      <div class="info-card__header"><h2 class="info-card__heading">Layanan Pekerja</h2></div>
+    </div>
+    <div class="integration-shortcuts">
+      <a class="integration-shortcut" href="/pekerja/absensi"><strong>Presensi</strong><span>Catat jam masuk dan jam keluar sesuai jadwal.</span></a>
+      <a class="integration-shortcut" href="/pekerja/kasbon"><strong>Kasbon</strong><span>Ajukan kasbon dan lihat riwayat pengajuan.</span></a>
+      <a class="integration-shortcut" href="/pekerja/slip"><strong>Slip Gaji</strong><span>Lihat rincian penggajian dari periode yang sudah ditutup.</span></a>
+      <a class="integration-shortcut" href="/profil"><strong>Profil Saya</strong><span>Lihat identitas pekerja yang terdaftar.</span></a>
+    </div>
+  </article>
+</section>
+{{end}}
+{{end}}

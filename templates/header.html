@@ -1,0 +1,81 @@
+{{define "header"}}
+{{if .User.IsAdmin}}
+<header class="admin-header">
+  <div class="admin-header__inner">
+    <a href="/" class="admin-brand">
+      <span class="admin-brand__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="3"></circle>
+          <circle cx="6" cy="18" r="3"></circle>
+          <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+          <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+          <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+        </svg>
+      </span>
+      <span class="admin-brand__text">
+        <span class="admin-brand__top"><strong>KMJ</strong><span>- Konveksi Mitra Jaya</span></span>
+        <span class="admin-brand__sub">Portal Admin / Manajemen</span>
+      </span>
+    </a>
+    <div class="admin-header__actions">
+      <div class="admin-session-pill">
+        <span class="admin-session-pill__dot" aria-hidden="true"></span>
+        <span>
+          <span class="admin-session-pill__name">{{.User.Nama}}</span>
+          <span class="admin-session-pill__role">Admin · Sesi aktif</span>
+        </span>
+      </div>
+      <form method="post" action="/logout" class="logout-form">
+        <button type="submit" class="admin-logout-btn" aria-label="Keluar dari aplikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>
+{{else}}
+<header class="admin-header">
+  <div class="admin-header__inner">
+    <a href="/" class="admin-brand">
+      <span class="admin-brand__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="3"></circle>
+          <circle cx="6" cy="18" r="3"></circle>
+          <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+          <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+          <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+        </svg>
+      </span>
+      <span class="admin-brand__text">
+        <span class="admin-brand__top"><strong>KMJ</strong><span>- Konveksi Mitra Jaya</span></span>
+        <span class="admin-brand__sub">Portal Pekerja / Karyawan</span>
+      </span>
+    </a>
+    <div class="admin-header__actions">
+      <div class="admin-session-pill">
+        <span class="admin-session-pill__dot" aria-hidden="true"></span>
+        <span>
+          <span class="admin-session-pill__name">{{.User.Nama}}</span>
+          <span class="admin-session-pill__role">Pekerja · Sesi aktif</span>
+        </span>
+      </div>
+      <form method="post" action="/logout" class="logout-form">
+        <button type="submit" class="admin-logout-btn" aria-label="Keluar dari aplikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>
+{{end}}
+{{end}}

@@ -1,0 +1,975 @@
+/* ==========================================================================
+   UNIFIED DESIGN SYSTEM
+   Shared by Admin and Worker portals.
+   Load after role layouts and module bundles, before responsive.css.
+   ========================================================================== */
+
+:root {
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   1. Shared application shell
+   -------------------------------------------------------------------------- */
+
+.page-admin,
+.page-portal {
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: var(--app-bg);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+.admin-header,
+.portal-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  background: var(--brand-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.12);
+}
+
+.admin-header__inner,
+.portal-header__inner {
+  width: 100%;
+  max-width: none;
+  min-height: 64px;
+  margin: 0;
+  padding: 0 clamp(16px, 2.4vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-brand,
+.portal-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+  flex-shrink: 0;
+  color: inherit;
+  font-family: var(--font-sans);
+  text-decoration: none;
+}
+
+.admin-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-brand__top {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.admin-brand__logo svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-brand__logo,
+.portal-brand__logo {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--brand-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.portal-brand__logo--pekerja {
+  background: var(--white);
+  color: var(--brand-primary);
+}
+
+.admin-brand__top strong,
+.portal-brand__title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.admin-brand__top span,
+.admin-brand__sub,
+.portal-brand__subtitle {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--slate-300);
+}
+
+.admin-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.admin-session-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+}
+
+.admin-session-pill__dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: var(--radius-full);
+  background: var(--mint-300);
+}
+
+.admin-session-pill__name,
+.admin-session-pill__role {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.admin-session-pill__name {
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.admin-session-pill__role {
+  color: var(--mint-200);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.04em;
+}
+
+.profile-link {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--slate-100);
+}
+
+.profile-link__avatar {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+.admin-logout-btn,
+.btn-logout {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--brand-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.admin-logout-btn:hover,
+.btn-logout:hover {
+  background: var(--slate-100);
+  color: var(--brand-primary-hover);
+}
+
+.admin-logout-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Shared sidebar and navigation
+   -------------------------------------------------------------------------- */
+
+.admin-sidebar,
+.portal-sidebar {
+  box-sizing: border-box;
+  width: 256px;
+  flex: 0 0 256px;
+  min-width: 0;
+  padding: 18px 12px;
+  gap: 20px;
+  background: var(--white);
+  border-right: 1px solid var(--border-default);
+  box-shadow: none;
+}
+
+.admin-sidebar__section {
+  padding: 8px 12px;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-nav,
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+
+.admin-nav__link,
+.sidebar-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.admin-nav__link > svg,
+.sidebar-link > svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.admin-nav__link:hover,
+.sidebar-link:hover {
+  background: var(--surface-muted);
+  color: var(--brand-primary);
+}
+
+.admin-nav__link--active,
+.sidebar-link--active {
+  background: var(--blue-100);
+  border-color: var(--blue-200);
+  box-shadow: none;
+  color: var(--brand-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-nav__link--active:hover,
+.sidebar-link--active:hover {
+  background: var(--blue-100);
+  color: var(--brand-primary);
+}
+
+.admin-nav__link--active svg,
+.sidebar-link--active svg {
+  color: var(--brand-primary);
+}
+
+.admin-sidebar__footer {
+  padding: 0 16px;
+}
+
+.enterprise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--ice-200);
+  color: var(--text-secondary);
+}
+
+.enterprise-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-primary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+}
+
+.enterprise-card__sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sidebar-status-card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.enterprise-card__top,
+.sidebar-status-card__row strong {
+  font-family: var(--font-sans);
+  color: var(--brand-primary);
+}
+
+.enterprise-card__sub,
+.sidebar-status-card__row,
+.sidebar-support__title,
+.sidebar-support__text {
+  font-family: var(--font-sans);
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   3. Shared content canvas and typography
+   -------------------------------------------------------------------------- */
+
+.admin-content-col {
+  min-width: 0;
+  background: var(--app-bg);
+}
+
+.admin-main,
+.portal-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+.page-admin .admin-main h1,
+.page-portal .portal-main h1 {
+  margin-top: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-page-title);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--navy-950);
+}
+
+.page-admin .admin-main h2,
+.page-portal .portal-main h2 {
+  font-family: var(--font-sans);
+  font-size: var(--type-section-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-900);
+}
+
+.page-admin .admin-main h3,
+.page-portal .portal-main h3 {
+  font-family: var(--font-sans);
+  font-size: var(--type-card-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-900);
+}
+
+.page-admin .admin-main p,
+.page-portal .portal-main p {
+  font-family: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared cards and panels
+   -------------------------------------------------------------------------- */
+
+.page-admin .admin-main .card,
+.page-portal .portal-main .card,
+.page-admin .admin-main .admin-card,
+.page-portal .portal-main .admin-card {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.page-admin .admin-main .card__header,
+.page-portal .portal-main .card__header,
+.page-admin .admin-main .admin-card__header,
+.page-portal .portal-main .admin-card__header {
+  border-bottom: 1px solid var(--slate-100);
+  font-family: var(--font-sans);
+}
+
+.page-admin .admin-main .card__title,
+.page-portal .portal-main .card__title,
+.page-admin .admin-main .admin-card__title,
+.page-portal .portal-main .admin-card__title {
+  font-family: var(--font-sans);
+  font-size: var(--type-card-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-900);
+}
+
+/* --------------------------------------------------------------------------
+   5. Shared form controls
+   -------------------------------------------------------------------------- */
+
+.page-admin .admin-main label,
+.page-portal .portal-main label {
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.page-admin .admin-main input:not([type="checkbox"]):not([type="radio"]),
+.page-admin .admin-main select,
+.page-admin .admin-main textarea,
+.page-portal .portal-main input:not([type="checkbox"]):not([type="radio"]),
+.page-portal .portal-main select,
+.page-portal .portal-main textarea {
+  max-width: 100%;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.45;
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+}
+
+.page-admin .admin-main input:focus,
+.page-admin .admin-main select:focus,
+.page-admin .admin-main textarea:focus,
+.page-portal .portal-main input:focus,
+.page-portal .portal-main select:focus,
+.page-portal .portal-main textarea:focus {
+  outline-color: var(--blue-500);
+}
+
+/* --------------------------------------------------------------------------
+   6. Shared buttons
+   -------------------------------------------------------------------------- */
+
+.page-admin .admin-main button,
+.page-portal .portal-main button,
+.page-admin .admin-main .btn,
+.page-portal .portal-main .btn,
+.page-admin .admin-main .btn-admin,
+.page-portal .portal-main .btn-admin {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: var(--radius-md);
+}
+
+.page-portal .portal-main .btn--emerald,
+.page-portal .portal-main .btn-checkout {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--white);
+}
+
+.page-portal .portal-main .btn--emerald:hover,
+.page-portal .portal-main .btn-checkout:hover {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+  color: var(--white);
+}
+
+.page-admin .admin-main .btn-admin--soft,
+.page-portal .portal-main .btn--outline {
+  background: var(--white);
+  border: 1px solid var(--slate-300);
+  color: var(--brand-primary);
+}
+
+.page-admin .admin-main .btn-admin--soft:hover,
+.page-portal .portal-main .btn--outline:hover {
+  background: var(--slate-50);
+  border-color: var(--slate-400);
+  color: var(--brand-primary-hover);
+}
+
+/* --------------------------------------------------------------------------
+   7. Shared tables and status badges
+   -------------------------------------------------------------------------- */
+
+.page-admin .admin-main table,
+.page-portal .portal-main table {
+  font-family: var(--font-sans);
+}
+
+.page-admin .admin-main th,
+.page-portal .portal-main th {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.045em;
+  color: var(--slate-700);
+}
+
+.page-admin .admin-main td,
+.page-portal .portal-main td {
+  font-family: var(--font-sans);
+  font-size: var(--type-table);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.page-admin .admin-main .badge,
+.page-portal .portal-main .badge,
+.page-admin .admin-main .integration-status,
+.page-portal .portal-main .integration-status {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: var(--radius-full);
+}
+
+/* Common employee identity elements used by multiple admin modules. */
+.page-admin .admin-main .worker-name {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-950);
+}
+
+.page-admin .admin-main .worker-meta,
+.page-admin .admin-main .worker-role {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.page-admin .admin-main .worker-avatar {
+  width: 32px;
+  height: 32px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.page-admin .admin-main .worker-cell {
+  min-width: 185px;
+}
+
+.page-admin .admin-main .worker-avatar--mint {
+  background: var(--emerald-100);
+  color: var(--emerald-800);
+}
+
+.page-admin .admin-main .worker-avatar--ice {
+  background: var(--ice-100);
+  color: var(--navy-900);
+}
+
+.page-admin .admin-main .worker-avatar--sky {
+  background: var(--sky-100);
+  color: var(--sky-700);
+}
+
+.page-admin .admin-main .worker-avatar--navy {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.page-admin .admin-main .worker-avatar--peach {
+  background: var(--peach-100);
+  color: #6E3900;
+}
+
+.page-admin .admin-main .nik-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Shared footer, links and focus states
+   -------------------------------------------------------------------------- */
+
+.app-footer {
+  width: 100%;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-default);
+  background: var(--white);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.page-admin .admin-main a:not(.btn):not(.btn-admin),
+.page-portal .portal-main a:not(.btn):not(.btn-admin) {
+  text-underline-offset: 2px;
+}
+
+.page-admin .admin-main :focus-visible,
+.page-portal .portal-main :focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-admin *,
+  .page-portal *,
+  .page-admin *::before,
+  .page-admin *::after,
+  .page-portal *::before,
+  .page-portal *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Shared page headers, content cards and table rhythm
+   These rules intentionally apply to both authenticated roles.
+   -------------------------------------------------------------------------- */
+
+.page-admin .admin-main :is(
+  .dash-header,
+  .integration-page-head,
+  .absensi-head,
+  .shift-page-head,
+  .worker-page-head,
+  .jadwal-page-head,
+  .laporan-head,
+  .kasbon-head,
+  .page-header,
+  .page-header-stacked,
+  .slip-header
+),
+.page-portal .portal-main :is(
+  .page-greeting,
+  .page-header,
+  .page-header-stacked,
+  .jadwal-page-head,
+  .slip-header
+) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.page-admin .admin-main :is(
+  .dash-header,
+  .integration-page-head,
+  .absensi-head,
+  .shift-page-head,
+  .worker-page-head,
+  .jadwal-page-head,
+  .laporan-head,
+  .kasbon-head,
+  .page-header,
+  .page-header-stacked,
+  .slip-header
+) > div:first-child,
+.page-portal .portal-main :is(
+  .page-greeting,
+  .page-header,
+  .page-header-stacked,
+  .jadwal-page-head,
+  .slip-header
+) > div:first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.page-admin .admin-main :is(
+  .dash-header,
+  .integration-page-head,
+  .absensi-head,
+  .shift-page-head,
+  .worker-page-head,
+  .jadwal-page-head,
+  .laporan-head,
+  .kasbon-head,
+  .page-header,
+  .page-header-stacked,
+  .slip-header
+) h1,
+.page-portal .portal-main :is(
+  .page-greeting,
+  .page-header,
+  .page-header-stacked,
+  .jadwal-page-head,
+  .slip-header
+) h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-page-title);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--navy-950);
+}
+
+.page-admin .admin-main :is(
+  .dash-header,
+  .integration-page-head,
+  .absensi-head,
+  .shift-page-head,
+  .worker-page-head,
+  .jadwal-page-head,
+  .laporan-head,
+  .kasbon-head,
+  .page-header,
+  .page-header-stacked,
+  .slip-header
+) > :is(a, button, .btn, .btn-admin),
+.page-portal .portal-main :is(
+  .page-greeting,
+  .page-header,
+  .page-header-stacked,
+  .jadwal-page-head,
+  .slip-header
+) > :is(a, button, .btn, .btn-admin) {
+  flex: 0 0 auto;
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+}
+
+.page-admin .admin-main .card__header,
+.page-portal .portal-main .card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.page-admin .admin-main .card__title,
+.page-portal .portal-main .card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-card-title);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--navy-900);
+}
+
+.page-admin .admin-main .card__body,
+.page-portal .portal-main .card__body {
+  min-width: 0;
+  padding: 20px 24px;
+}
+
+.page-portal .portal-main .info-card {
+  background: var(--surface);
+  border-color: var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+/* A common table scale for operational and worker-facing data tables. */
+.page-admin .admin-main :is(.admin-table, .integration-table) th,
+.page-portal .portal-main :is(.integration-table, .data-table) th {
+  padding: 11px 14px;
+  background: var(--ice-100);
+  color: var(--slate-700);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.045em;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.page-admin .admin-main :is(.admin-table, .integration-table) td,
+.page-portal .portal-main :is(.integration-table, .data-table) td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-table);
+  font-weight: 400;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.page-admin .admin-main :is(.admin-table, .integration-table) tbody tr:last-child td,
+.page-portal .portal-main :is(.integration-table, .data-table) tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. Shared responsive form and page-header behavior
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .page-admin .admin-main :is(
+    .dash-header,
+    .integration-page-head,
+    .absensi-head,
+    .shift-page-head,
+    .worker-page-head,
+    .jadwal-page-head,
+    .laporan-head,
+    .kasbon-head,
+    .page-header,
+    .page-header-stacked,
+    .slip-header
+  ),
+  .page-portal .portal-main :is(
+    .page-greeting,
+    .page-header,
+    .page-header-stacked,
+    .jadwal-page-head,
+    .slip-header
+  ) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .page-admin .admin-main :is(
+    .dash-header,
+    .integration-page-head,
+    .absensi-head,
+    .shift-page-head,
+    .worker-page-head,
+    .jadwal-page-head,
+    .laporan-head,
+    .kasbon-head,
+    .page-header,
+    .page-header-stacked,
+    .slip-header
+  ) > :is(a, button, .btn, .btn-admin),
+  .page-portal .portal-main :is(
+    .page-greeting,
+    .page-header,
+    .page-header-stacked,
+    .jadwal-page-head,
+    .slip-header
+  ) > :is(a, button, .btn, .btn-admin) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .page-admin .admin-main .card__header,
+  .page-portal .portal-main .card__header {
+    padding: 14px 16px;
+  }
+
+  .page-admin .admin-main .card__body,
+  .page-portal .portal-main .card__body {
+    padding: 16px;
+  }
+}
+
+
+/* Header eyebrow and supporting copy use the same scale on both portals. */
+.page-admin .admin-main :is(
+  .dash-subtitle,
+  .absensi-subtitle,
+  .jadwal-page-head p,
+  .shift-page-head p,
+  .worker-page-head p,
+  .laporan-head p,
+  .kasbon-head p,
+  .page-header__description,
+  .page-header-stacked__subtitle,
+  .slip-header__subtitle
+),
+.page-portal .portal-main :is(
+  .page-header__description,
+  .page-header-stacked__subtitle,
+  .slip-header__subtitle,
+  .jadwal-page-head p
+) {
+  margin-top: 6px;
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.page-portal .portal-main .page-greeting__date {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.portal-main .presensi-select {
+  min-height: 42px;
+}

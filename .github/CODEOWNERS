@@ -1,0 +1,89 @@
+# Ganti @anggotaN dengan username GitHub masing-masing, @ketua-tim dengan username ketua.
+# File bersama (frozen) wajib direview ketua.
+
+# Anggota 1
+/internal/handler/auth.go @dwiiippp
+/internal/service/auth.go @dwiiippp
+/internal/repository/auth.go @dwiiippp
+/internal/handler/home.go @dwiiippp
+/internal/service/home.go @dwiiippp
+/internal/repository/home.go @dwiiippp
+/internal/handler/pekerja.go @dwiiippp
+/internal/service/pekerja.go @dwiiippp
+/internal/repository/pekerja.go @dwiiippp
+/templates/pekerja/list.html @dwiiippp
+/templates/pekerja/form.html @dwiiippp
+/templates/pekerja/detail.html @dwiiippp
+/internal/handler/upah.go @dwiiippp
+/internal/service/upah.go @dwiiippp
+/internal/repository/upah.go @dwiiippp
+/templates/upah/list.html @dwiiippp
+/templates/upah/form.html @dwiiippp
+/internal/handler/shift.go @dwiiippp
+/internal/service/shift.go @dwiiippp
+/internal/repository/shift.go @dwiiippp
+/templates/shift/list.html @dwiiippp
+/templates/shift/form.html @dwiiippp
+/internal/handler/jadwal.go @dwiiippp
+/internal/service/jadwal.go @dwiiippp
+/internal/repository/jadwal.go @dwiiippp
+/templates/jadwal/kalender.html @dwiiippp
+/templates/jadwal/form.html @dwiiippp
+/templates/jadwal/saya.html @dwiiippp
+
+# Anggota 2
+/internal/handler/absensi.go @Shia-kuro
+/internal/service/absensi.go @Shia-kuro
+/internal/repository/absensi.go @Shia-kuro
+/templates/absensi/form.html @Shia-kuro
+/templates/absensi/riwayat.html @Shia-kuro
+/internal/handler/validasi.go @Shia-kuro
+/internal/service/validasi.go @Shia-kuro
+/internal/repository/validasi.go @Shia-kuro
+/templates/validasi/list.html @Shia-kuro
+/templates/validasi/detail.html @Shia-kuro
+/internal/handler/kasbon.go @Shia-kuro
+/internal/service/kasbon.go @Shia-kuro
+/internal/repository/kasbon.go @Shia-kuro
+/templates/kasbon/list.html @Shia-kuro
+/templates/kasbon/form.html @Shia-kuro
+/templates/kasbon/saya.html @Shia-kuro
+/internal/handler/laporan_presensi_kasbon.go @Shia-kuro
+/internal/service/laporan_presensi_kasbon.go @Shia-kuro
+/internal/repository/laporan_presensi_kasbon.go @Shia-kuro
+/templates/laporan/presensi.html @Shia-kuro
+/templates/laporan/kasbon.html @Shia-kuro
+
+# Anggota 3
+/internal/handler/periode.go @anggota3
+/internal/service/periode.go @anggota3
+/internal/repository/periode.go @anggota3
+/templates/periode/list.html @anggota3
+/templates/periode/form.html @anggota3
+/templates/periode/detail.html @anggota3
+/internal/handler/penggajian.go @anggota3
+/internal/service/penggajian.go @anggota3
+/internal/repository/penggajian.go @anggota3
+/templates/penggajian/index.html @anggota3
+/templates/penggajian/pratinjau.html @anggota3
+/templates/penggajian/hasil.html @anggota3
+/internal/handler/koreksi.go @anggota3
+/internal/service/koreksi.go @anggota3
+/internal/repository/koreksi.go @anggota3
+/templates/koreksi/list.html @anggota3
+/templates/koreksi/form.html @anggota3
+/internal/handler/slip.go @anggota3
+/internal/service/slip.go @anggota3
+/internal/repository/slip.go @anggota3
+/templates/slip/list.html @anggota3
+/templates/slip/detail.html @anggota3
+/templates/slip/saya.html @anggota3
+/internal/handler/laporan_gaji.go @anggota3
+/internal/service/laporan_gaji.go @anggota3
+/internal/repository/laporan_gaji.go @anggota3
+/templates/laporan/periode.html @anggota3
+/templates/laporan/rekap_gaji.html @anggota3
+
+/templates/login.html @dwiiippp
+/templates/home.html @dwiiippp
+/templates/profil.html @dwiiippp

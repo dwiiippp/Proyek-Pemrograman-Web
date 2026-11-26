@@ -1,0 +1,255 @@
+{{define "content"}}
+<div class="absensi-page">
+
+  <header class="absensi-head">
+
+    <div class="absensi-head__title-group">
+
+      <p class="absensi-eyebrow">
+        <a href="/admin/validasi">ABSENSI &amp; VALIDASI</a>
+        / DETAIL HARIAN
+      </p>
+
+      <h1 class="absensi-title">
+        Validasi Presensi &middot; {{tanggal .Data.Tanggal}}
+      </h1>
+
+      <p class="absensi-subtitle">
+        Periksa jam aktual dan berikan keputusan untuk setiap presensi
+        pada tanggal ini.
+      </p>
+
+    </div>
+
+    <a class="btn-admin btn-admin--soft absensi-back-button"
+       href="/admin/validasi">
+      &larr; Kembali ke daftar
+    </a>
+
+  </header>
+
+  <section class="admin-card absensi-detail-card">
+
+    {{if .Data.Ditutup}}
+
+      <div class="integration-alert integration-alert--success">
+        Tanggal ini sudah ditutup. Data ditampilkan dalam mode baca.
+      </div>
+
+      {{if .Data.AdaPresensi}}
+
+        <div class="admin-table-wrap absensi-detail-table-wrap">
+
+          <table class="admin-table absensi-detail-table absensi-detail-table--readonly">
+
+            <thead>
+              <tr>
+                <th>Pekerja</th>
+                <th>NIK</th>
+                <th>Shift</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Status</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {{range .Data.Hari}}
+
+              <tr>
+
+                <td data-label="Pekerja">
+                  <strong>{{.NamaPekerja}}</strong>
+                </td>
+
+                <td data-label="NIK">
+                  {{.NIK}}
+                </td>
+
+                <td data-label="Shift">
+                  {{.NamaShift}}
+                </td>
+
+                <td data-label="Jam Masuk">
+                  {{.JamMasukAktual.Format "15:04"}}
+                </td>
+
+                <td data-label="Jam Keluar">
+                  {{.JamKeluarAktual.Format "15:04"}}
+                </td>
+
+                <td data-label="Status">
+                  <span class="integration-status integration-status--ok">
+                    {{.Status}}
+                  </span>
+                </td>
+
+                <td data-label="Catatan">
+                  {{if .Catatan.Valid}}
+                    {{.Catatan.String}}
+                  {{else}}
+                    -
+                  {{end}}
+                </td>
+
+              </tr>
+
+              {{end}}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      {{else}}
+
+        <div class="integration-empty">
+          Tanggal ini ditutup tanpa presensi masuk.
+        </div>
+
+      {{end}}
+
+    {{else}}
+
+      {{if .Data.AdaPresensi}}
+
+        <form
+          method="post"
+          action="/admin/validasi/{{.Data.Tanggal.Format "2006-01-02"}}"
+          class="validation-form absensi-validation-form"
+        >
+
+          <div class="admin-table-wrap absensi-detail-table-wrap">
+
+            <table class="admin-table absensi-detail-table absensi-detail-table--editable">
+
+              <thead>
+                <tr>
+                  <th>Pekerja</th>
+                  <th>NIK</th>
+                  <th>Shift</th>
+                  <th>Jam Shift</th>
+                  <th>Masuk Aktual</th>
+                  <th>Keluar Aktual</th>
+                  <th>Keputusan</th>
+                  <th>Catatan Penolakan</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {{range .Data.Hari}}
+
+                <tr>
+
+                  <td data-label="Pekerja">
+                    <strong>{{.NamaPekerja}}</strong>
+                  </td>
+
+                  <td data-label="NIK">
+                    {{.NIK}}
+                  </td>
+
+                  <td data-label="Shift">
+                    {{.NamaShift}}
+                  </td>
+
+                  <td data-label="Jam Shift">
+                    {{.JamMasukShift}}&ndash;{{.JamKeluarShift}}
+                  </td>
+
+                  <td data-label="Masuk Aktual">
+                    {{.JamMasukAktual.Format "15:04"}}
+                  </td>
+
+                  <td data-label="Keluar Aktual">
+                    {{.JamKeluarAktual.Format "15:04"}}
+                  </td>
+
+                  <td data-label="Keputusan">
+
+                    <select
+                      name="status_{{.ID}}"
+                      class="absensi-decision-control"
+                      required
+                    >
+                      <option value="">Pilih</option>
+                      <option value="disetujui">Setujui</option>
+                      <option value="ditolak">Tolak</option>
+                    </select>
+
+                  </td>
+
+                  <td data-label="Catatan Penolakan">
+
+                    <input
+                      type="text"
+                      name="catatan_{{.ID}}"
+                      maxlength="2000"
+                      class="absensi-rejection-control"
+                      placeholder="Wajib jika ditolak"
+                    >
+
+                  </td>
+
+                </tr>
+
+                {{end}}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p class="admin-card__subtitle absensi-validation-info">
+            Pilih keputusan untuk setiap presensi.
+            Catatan wajib diisi apabila presensi ditolak.
+          </p>
+
+          <div class="absensi-validation-actions">
+
+            <button
+              class="btn-admin btn-admin--primary"
+              type="submit"
+            >
+              Simpan Validasi &amp; Tutup Tanggal
+            </button>
+
+          </div>
+
+        </form>
+
+      {{else}}
+
+        <div class="integration-empty">
+          Tidak ada presensi masuk pada tanggal ini.
+          Anda tetap dapat menutup hari dengan menyimpan validasi kosong.
+        </div>
+
+        <form
+          method="post"
+          action="/admin/validasi/{{.Data.Tanggal.Format "2006-01-02"}}"
+          class="absensi-close-form"
+        >
+
+          <button
+            class="btn-admin btn-admin--primary"
+            type="submit"
+          >
+            Tutup Tanggal
+          </button>
+
+        </form>
+
+      {{end}}
+
+    {{end}}
+
+  </section>
+
+</div>
+{{end}}

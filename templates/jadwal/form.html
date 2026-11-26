@@ -1,0 +1,239 @@
+{{define "content"}}
+
+<div class="jadwal-page">
+
+  <header class="jadwal-page-head">
+    <div class="jadwal-page-head__content">
+      <h1>{{.Title}}</h1>
+      <p>Atur jadwal kerja pekerja harian dan bulanan secara individual maupun massal.</p>
+    </div>
+
+    <a href="/admin/jadwal" class="jadwal-button jadwal-button--secondary">
+      Kembali ke Jadwal
+    </a>
+  </header>
+
+  <section class="card jadwal-form-card">
+    <div class="jadwal-section-head jadwal-form-heading">
+      <div>
+        <h2>{{.Title}}</h2>
+        <p>Atur kategori pekerja, pilihan pekerja, shift, dan tanggal jadwal.</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{.Data.Action}}" class="jadwal-form" id="jadwal-form">
+      {{if not .Data.IsEdit}}
+      <div class="jadwal-form-field">
+        <label>Metode Penjadwalan</label>
+        <div class="jadwal-mode-options">
+          <label class="jadwal-mode-option">
+            <input type="radio" name="mode_penjadwalan" value="individual" checked>
+            <span>
+              <strong>Individual</strong>
+              <small>Jadwalkan satu pekerja</small>
+            </span>
+          </label>
+          <label class="jadwal-mode-option">
+            <input type="radio" name="mode_penjadwalan" value="massal">
+            <span>
+              <strong>Massal</strong>
+              <small>Jadwalkan beberapa pekerja sekaligus</small>
+            </span>
+          </label>
+        </div>
+      </div>
+      {{end}}
+
+      <div class="jadwal-form-grid">
+        <div class="jadwal-form-field">
+          <label for="kategori_filter">Filter Kategori Pekerja</label>
+          <select id="kategori_filter">
+            <option value="semua">Semua Kategori</option>
+            <option value="harian">Pekerja Harian</option>
+            <option value="bulanan">Pekerja Bulanan</option>
+          </select>
+          <small>Filter ini menyaring daftar pekerja di bawah.</small>
+        </div>
+
+        <div class="jadwal-form-field">
+          <label for="shift_id">Shift Kerja</label>
+          <select id="shift_id" name="shift_id" required>
+            <option value="">-- Pilih Shift --</option>
+            {{range .Data.Shifts}}
+            <option value="{{.ID}}" {{if eq .ID $.Data.Jadwal.ShiftID}}selected{{end}}>
+              {{.NamaShift}}
+            </option>
+            {{end}}
+          </select>
+          <small>Pilih shift kerja yang telah tersedia.</small>
+        </div>
+
+        <div class="jadwal-form-field">
+          <label for="tanggal_jadwal">Tanggal Jadwal</label>
+          <input type="date" id="tanggal_jadwal" name="tanggal_jadwal" value="{{.Data.Tanggal}}" required>
+          <small>Tentukan tanggal pelaksanaan jadwal kerja.</small>
+        </div>
+      </div>
+
+      <section id="individual-panel" class="jadwal-worker-picker">
+        <div class="jadwal-form-field">
+          <label for="pekerja_id">Pekerja</label>
+          <select id="pekerja_id" name="pekerja_id" required>
+            <option value="">-- Pilih Pekerja --</option>
+            {{range .Data.Pekerja}}
+            <option
+              value="{{.ID}}"
+              data-kategori="{{.KategoriKerja}}"
+              {{if eq .ID $.Data.Jadwal.PekerjaID}}selected{{end}}
+            >
+              {{.Nama}} — {{if eq .KategoriKerja "harian"}}Harian{{else}}Bulanan{{end}}
+            </option>
+            {{end}}
+          </select>
+          <small>Mode individual hanya membuat satu jadwal untuk pekerja yang dipilih.</small>
+        </div>
+      </section>
+
+      {{if not .Data.IsEdit}}
+      <section id="massal-panel" class="jadwal-worker-picker" hidden>
+        <div class="jadwal-bulk-toolbar">
+          <div>
+            <strong>Pilih Pekerja</strong>
+            <small>Pilih beberapa pekerja atau gunakan filter kategori untuk memilih seluruh pekerja yang terlihat.</small>
+          </div>
+          <label class="jadwal-select-visible">
+            <input type="checkbox" id="pilih-semua-terlihat">
+            <span>Pilih semua yang terlihat</span>
+          </label>
+        </div>
+
+        <div class="jadwal-worker-list" id="daftar-pekerja-massal">
+          {{range .Data.Pekerja}}
+          <label class="jadwal-worker-option" data-kategori="{{.KategoriKerja}}">
+            <input
+              type="checkbox"
+              name="pekerja_ids"
+              value="{{.ID}}"
+              class="js-pekerja-massal"
+              disabled
+            >
+            <span class="jadwal-worker-option__name">{{.Nama}}</span>
+            <span class="jadwal-worker-option__category">
+              {{if eq .KategoriKerja "harian"}}Harian{{else}}Bulanan{{end}}
+            </span>
+          </label>
+          {{end}}
+        </div>
+
+        <p class="jadwal-selected-count" id="jumlah-pekerja-terpilih" aria-live="polite">
+          0 pekerja dipilih
+        </p>
+      </section>
+      {{end}}
+
+      <div class="jadwal-form-actions">
+        <button type="submit" class="jadwal-button jadwal-button--primary">
+          {{if .Data.IsEdit}}Simpan Perubahan{{else}}Simpan Jadwal{{end}}
+        </button>
+        <a href="/admin/jadwal" class="jadwal-button jadwal-button--secondary">Batal</a>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+(() => {
+  const form = document.getElementById("jadwal-form");
+  if (!form) return;
+
+  const filter = document.getElementById("kategori_filter");
+  const individualPanel = document.getElementById("individual-panel");
+  const massPanel = document.getElementById("massal-panel");
+  const individualSelect = document.getElementById("pekerja_id");
+  const modeInputs = Array.from(form.querySelectorAll('input[name="mode_penjadwalan"]'));
+  const massInputs = Array.from(form.querySelectorAll(".js-pekerja-massal"));
+  const selectAll = document.getElementById("pilih-semua-terlihat");
+  const selectedCount = document.getElementById("jumlah-pekerja-terpilih");
+
+  function isMassMode() {
+    const selected = modeInputs.find((input) => input.checked);
+    return selected && selected.value === "massal";
+  }
+
+  function updateSelectedCount() {
+    if (!selectedCount) return;
+    const count = massInputs.filter((input) => input.checked).length;
+    selectedCount.textContent = count + " pekerja dipilih";
+
+    if (!selectAll) return;
+    const visibleInputs = massInputs.filter((input) => !input.closest(".jadwal-worker-option").hidden);
+    selectAll.checked = visibleInputs.length > 0 && visibleInputs.every((input) => input.checked);
+    selectAll.indeterminate = visibleInputs.some((input) => input.checked) && !selectAll.checked;
+  }
+
+  function applyCategoryFilter() {
+    const category = filter.value;
+
+    Array.from(individualSelect.options).forEach((option) => {
+      if (!option.value) return;
+      const visible = category === "semua" || option.dataset.kategori === category;
+      option.hidden = !visible;
+      option.disabled = !visible;
+    });
+
+    if (individualSelect.selectedOptions.length && individualSelect.selectedOptions[0].disabled) {
+      individualSelect.value = "";
+    }
+
+    massInputs.forEach((input) => {
+      const row = input.closest(".jadwal-worker-option");
+      row.hidden = category !== "semua" && row.dataset.kategori !== category;
+    });
+
+    updateSelectedCount();
+  }
+
+  function syncMode() {
+    const massMode = Boolean(isMassMode());
+    individualPanel.hidden = massMode;
+    if (massPanel) massPanel.hidden = !massMode;
+    individualSelect.disabled = massMode;
+    massInputs.forEach((input) => {
+      input.disabled = !massMode;
+    });
+    if (selectAll) selectAll.disabled = !massMode;
+    applyCategoryFilter();
+  }
+
+  modeInputs.forEach((input) => input.addEventListener("change", syncMode));
+  filter.addEventListener("change", applyCategoryFilter);
+
+  if (selectAll) {
+    selectAll.addEventListener("change", () => {
+      massInputs.forEach((input) => {
+        const row = input.closest(".jadwal-worker-option");
+        if (!row.hidden) input.checked = selectAll.checked;
+      });
+      updateSelectedCount();
+    });
+  }
+
+  massInputs.forEach((input) => input.addEventListener("change", updateSelectedCount));
+
+  form.addEventListener("submit", (event) => {
+    if (isMassMode() && !massInputs.some((input) => input.checked)) {
+      event.preventDefault();
+      window.alert("Pilih minimal satu pekerja untuk membuat jadwal massal.");
+      return;
+    }
+    if (!isMassMode() && !individualSelect.value) {
+      event.preventDefault();
+      window.alert("Pilih pekerja yang akan dijadwalkan.");
+    }
+  });
+
+  syncMode();
+})();
+</script>
+
+{{end}}

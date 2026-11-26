@@ -1,0 +1,487 @@
+﻿/* ==========================================================
+   SLIP GAJI - FORMAL COMPANY DOCUMENT
+   Konveksi Mitra Jaya
+   ========================================================== */
+
+.slip-doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.slip-doc-header__title {
+  margin: 0 0 5px;
+  color: #142b43;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.slip-doc-header__subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.slip-doc-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* KERTAS SLIP */
+
+.slip-paper {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 30px;
+}
+
+.slip-paper__inner {
+  width: 100%;
+  max-width: 850px;
+  padding: 38px 42px;
+  background: #fff;
+  border: 1px solid #d5dce5;
+  box-shadow: 0 3px 12px rgba(15, 41, 66, 0.06);
+  color: #202a36;
+  font-family: Arial, sans-serif;
+}
+
+/* KOP PERUSAHAAN */
+
+.slip-paper__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.slip-paper__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.slip-paper__logo {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #b8c4d3;
+  color: #173650;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.slip-paper__company h2 {
+  margin: 0 0 6px;
+  color: #172f49;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.slip-paper__company p {
+  margin: 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.slip-paper__heading {
+  text-align: right;
+}
+
+.slip-paper__heading h3 {
+  margin: 0 0 6px;
+  color: #172f49;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.slip-paper__heading p {
+  margin: 0 0 5px;
+  font-size: 11px;
+  color: #475569;
+  text-transform: capitalize;
+}
+
+.slip-paper__heading span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.slip-paper__divider {
+  height: 1px;
+  background: #cbd5e1;
+  margin: 22px 0 16px;
+}
+
+/* IDENTITAS KARYAWAN */
+
+.slip-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.slip-meta-table td {
+  padding: 7px 8px;
+  font-size: 12px;
+  vertical-align: top;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.slip-meta-table .meta-label {
+  width: 105px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.slip-meta-table .meta-value {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* TABEL RINCIAN */
+
+.slip-rincian-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  border: 1px solid #cbd5e1;
+}
+
+.slip-rincian-table th {
+  padding: 10px 12px;
+  background: #e8eef7;
+  color: #172f49;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.slip-rincian-table th:last-child {
+  width: 190px;
+  text-align: right;
+}
+
+.slip-rincian-table td {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #334155;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.slip-rincian-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-rincian-table .section-row td {
+  padding-top: 11px;
+  padding-bottom: 9px;
+  background: #f1f5f9;
+  color: #172f49;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.35px;
+}
+
+.slip-rincian-table .subtotal-row td {
+  background: #f8fafc;
+  color: #172f49;
+  font-weight: 700;
+  border-top: 1px solid #cbd5e1;
+}
+
+.slip-rincian-table .terbilang-row td {
+  padding: 12px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  border-top: 1px solid #cbd5e1;
+}
+
+.slip-rincian-table .grandtotal-row td {
+  padding: 13px 12px;
+  background: #dce8f8;
+  color: #142b43;
+  font-size: 14px;
+  font-weight: 800;
+  border-top: 1px solid #a9bed9;
+  border-bottom: 1px solid #a9bed9;
+}
+
+/* RINCIAN TAMBAHAN */
+
+.slip-extra {
+  margin-top: 22px;
+}
+
+.slip-extra h4 {
+  margin: 0 0 10px;
+  color: #172f49;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.slip-extra-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.slip-extra-table th,
+.slip-extra-table td {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+  font-size: 10px;
+}
+
+.slip-extra-table th {
+  background: #e8eef7;
+  color: #172f49;
+  font-weight: 700;
+}
+
+.slip-extra-table td {
+  color: #334155;
+}
+
+/* TANDA TANGAN */
+
+.slip-signature {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 42px;
+}
+
+.slip-signature__block {
+  width: 210px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.slip-signature__block p {
+  margin: 0;
+  color: #334155;
+}
+
+.slip-signature__role {
+  margin-top: 5px !important;
+}
+
+.slip-signature__space {
+  height: 75px;
+}
+
+.slip-signature__block strong {
+  display: block;
+  padding-top: 7px;
+  border-top: 1px solid #334155;
+  color: #172f49;
+}
+
+.slip-paper__footer {
+  margin-top: 25px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  color: #94a3b8;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .slip-doc-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .slip-paper__inner {
+    padding: 22px 16px;
+  }
+
+  .slip-paper__top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .slip-paper__heading {
+    text-align: left;
+  }
+
+  .slip-meta-table {
+    font-size: 11px;
+  }
+
+  .slip-meta-table td {
+    padding: 7px 4px;
+    font-size: 10px;
+  }
+
+  .slip-meta-table .meta-label {
+    width: 75px;
+  }
+
+  .slip-rincian-table th,
+  .slip-rincian-table td {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  .slip-rincian-table th:last-child {
+    width: 120px;
+  }
+
+  .slip-extra {
+    overflow-x: auto;
+  }
+
+  .slip-extra-table {
+    min-width: 600px;
+  }
+}
+
+/* CETAK */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body > header,
+  aside,
+  footer:not(.slip-signature),
+  .admin-sidebar,
+  .portal-sidebar,
+  .sidebar,
+  .no-print,
+  .slip-doc-header {
+    display: none !important;
+  }
+
+  .admin-shell,
+  .admin-content-col,
+  .admin-main,
+  .portal-body,
+  .portal-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .slip-paper {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slip-paper__inner {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .slip-paper__logo {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .slip-rincian-table th,
+  .slip-rincian-table .section-row td,
+  .slip-rincian-table .subtotal-row td,
+  .slip-rincian-table .grandtotal-row td,
+  .slip-extra-table th {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .slip-extra,
+  .slip-rincian-table,
+  .slip-meta-table,
+  .slip-signature {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+
+/* Final slip refinement */
+.slip-rincian-table .section-row td,
+.slip-rincian-table .terbilang-row td {
+  text-align: left;
+  white-space: normal;
+}
+
+@media print {
+  .slip-paper__top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .slip-paper__heading {
+    text-align: right;
+  }
+
+  .admin-shell,
+  .admin-content-col,
+  .admin-main,
+  .portal-body,
+  .portal-main {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  .slip-paper__divider {
+    margin: 12px 0;
+  }
+
+  .slip-meta-table td {
+    padding: 5px 6px;
+  }
+
+  .slip-rincian-table th,
+  .slip-rincian-table td {
+    padding: 6px 8px;
+  }
+
+  .slip-signature {
+    margin-top: 24px;
+  }
+
+  .slip-signature__space {
+    height: 48px;
+  }
+
+  .slip-paper__footer {
+    margin-top: 16px;
+  }
+}

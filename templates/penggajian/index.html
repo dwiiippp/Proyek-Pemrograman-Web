@@ -1,0 +1,32 @@
+{{define "content"}}
+<header class="payroll-card">
+  <div class="payroll-card__head">
+    <div><p class="dash-breadcrumb">PORTAL ADMIN / PENGGAJIAN</p><h1 class="payroll-card__title">Perhitungan &amp; Pratinjau Gaji</h1><p class="payroll-card__subtitle">Pilih periode untuk melihat simulasi penggajian atau membuka hasil periode yang telah ditutup.</p></div>
+    <a class="btn-admin btn-admin--primary" href="/admin/periode/baru">+ Buat Periode</a>
+  </div>
+</header>
+<section class="admin-card">
+  <div class="admin-card__header"><div><h2 class="admin-card__title">Daftar Periode Penggajian</h2><p class="admin-card__subtitle">Status dan rentang periode diambil dari data periode yang tersimpan.</p></div></div>
+  {{if .Data.Periode}}
+  <div class="admin-table-wrap">
+    <table class="admin-table payroll-table">
+      <thead><tr><th>Jenis Periode</th><th>Tanggal Mulai</th><th>Tanggal Selesai</th><th>Tanggal Pembayaran</th><th>Status</th><th>Aksi</th></tr></thead>
+      <tbody>{{range .Data.Periode}}
+        <tr>
+          <td><span class="type-pill {{if eq .JenisPeriode "bulanan"}}type-pill--bulanan{{else}}type-pill--harian{{end}}">{{.JenisPeriode}}</span></td>
+          <td>{{tanggal .TanggalMulai}}</td><td>{{tanggal .TanggalSelesai}}</td><td>{{tanggal .TanggalPembayaran}}</td>
+          <td>{{if .Terbuka}}<span class="integration-status integration-status--wait">Terbuka</span>{{else}}<span class="integration-status integration-status--ok">Ditutup</span>{{end}}</td>
+          <td>{{if .Terbuka}}<a class="btn-admin btn-admin--sm" href="/admin/penggajian/{{.ID}}/pratinjau">Pratinjau</a>{{else}}<a class="btn-admin btn-admin--sm" href="/admin/penggajian/{{.ID}}/hasil">Lihat Hasil</a>{{end}}</td>
+        </tr>
+      {{end}}</tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="integration-empty">Belum ada periode gaji. <a href="/admin/periode/baru">Buat periode baru</a>.</div>
+  {{end}}
+</section>
+<section class="integration-shortcuts">
+  <a class="integration-shortcut" href="/admin/koreksi"><strong>Koreksi Gaji</strong><span>Catat penyesuaian gaji ke periode tujuan yang masih terbuka.</span></a>
+  <a class="integration-shortcut" href="/admin/slip"><strong>Slip Gaji</strong><span>Lihat slip gaji dari periode yang sudah ditutup.</span></a>
+</section>
+{{end}}

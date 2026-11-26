@@ -1,0 +1,224 @@
+{{define "content"}}
+<header class="slip-doc-header no-print">
+  <div>
+    <h1 class="slip-doc-header__title">Rincian Slip Gaji</h1>
+    <p class="slip-doc-header__subtitle">
+      Dokumen resmi rincian penghasilan dan potongan pekerja.
+    </p>
+  </div>
+
+  <div class="slip-doc-header__actions">
+    <a class="btn btn--outline" href="{{.Data.BackURL}}">← Kembali</a>
+    <button class="btn" type="button" onclick="window.print()">
+      Cetak Slip
+    </button>
+  </div>
+</header>
+
+<section class="slip-paper">
+  <div class="slip-paper__inner">
+
+    <!-- KOP PERUSAHAAN -->
+    <header class="slip-paper__top">
+      <div class="slip-paper__brand">
+        <div class="slip-paper__logo">
+          KMJ
+        </div>
+
+        <div class="slip-paper__company">
+          <h2>KONVEKSI MITRA JAYA</h2>
+          <p>Dokumen Administrasi Penggajian Karyawan</p>
+        </div>
+      </div>
+
+      <div class="slip-paper__heading">
+        <h3>SLIP GAJI KARYAWAN</h3>
+        <p>Periode {{.Data.Slip.JenisPeriode}}</p>
+        <span>
+          {{.Data.Slip.StatusPeriode}}
+        </span>
+      </div>
+    </header>
+
+    <div class="slip-paper__divider"></div>
+
+    <!-- IDENTITAS KARYAWAN -->
+    <table class="slip-meta-table">
+      <tbody>
+        <tr>
+          <td class="meta-label">Nama</td>
+          <td class="meta-value">{{.Data.Slip.NamaPekerja}}</td>
+          <td class="meta-label">NIK</td>
+          <td class="meta-value">{{.Data.Slip.NIK}}</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Kategori</td>
+          <td class="meta-value">{{.Data.Slip.KategoriKerja}}</td>
+          <td class="meta-label">Hari Hadir</td>
+          <td class="meta-value">{{.Data.Slip.JumlahHariHadir}} hari</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Periode</td>
+          <td class="meta-value" colspan="3">
+            {{tanggal .Data.Slip.TanggalMulai}}
+            s.d.
+            {{tanggal .Data.Slip.TanggalSelesai}}
+          </td>
+        </tr>
+        <tr>
+          <td class="meta-label">Tanggal Bayar</td>
+          <td class="meta-value" colspan="3">
+            {{tanggal .Data.Slip.TanggalPembayaran}}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="slip-paper__divider"></div>
+
+    <!-- RINCIAN PENGGAJIAN -->
+    <table class="slip-rincian-table">
+      <thead>
+        <tr>
+          <th>Keterangan</th>
+          <th>Jumlah</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr class="section-row">
+          <td colspan="2">(+) PENERIMAAN</td>
+        </tr>
+
+        <tr>
+          <td>Gaji Pokok</td>
+          <td>{{rupiah .Data.Slip.GajiPokok}}</td>
+        </tr>
+
+        <tr>
+          <td>Upah Lembur</td>
+          <td>{{rupiah .Data.Slip.UpahLembur}}</td>
+        </tr>
+
+        <tr>
+          <td>Penyesuaian Proporsional</td>
+          <td>{{rupiah .Data.Slip.PenyesuaianProporsional}}</td>
+        </tr>
+
+        <tr>
+          <td>Koreksi Gaji</td>
+          <td>{{rupiah .Data.Slip.TotalKoreksi}}</td>
+        </tr>
+
+        <tr class="subtotal-row">
+          <td>TOTAL PENERIMAAN</td>
+          <td>{{rupiah .Data.Slip.GajiKotor}}</td>
+        </tr>
+
+        <tr class="section-row">
+          <td colspan="2">(-) POTONGAN</td>
+        </tr>
+
+        <tr>
+          <td>Potongan Keterlambatan</td>
+          <td>{{rupiah .Data.Slip.PotonganTerlambat}}</td>
+        </tr>
+
+        <tr>
+          <td>Potongan Kasbon</td>
+          <td>{{rupiah .Data.Slip.PotonganKasbon}}</td>
+        </tr>
+
+        <tr class="terbilang-row">
+          <td colspan="2">
+            <em>{{terbilang .Data.Slip.GajiBersih}}</em>
+          </td>
+        </tr>
+
+        <tr class="grandtotal-row">
+          <td>TOTAL DITERIMA</td>
+          <td>{{rupiah .Data.Slip.GajiBersih}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- RINCIAN KASBON -->
+    {{if .Data.Slip.PotonganKasbonRincian}}
+    <section class="slip-extra">
+      <h4>Rincian Potongan Kasbon</h4>
+
+      <table class="slip-extra-table">
+        <thead>
+          <tr>
+            <th>ID Kasbon</th>
+            <th>Tanggal Pengajuan</th>
+            <th>Nominal Awal</th>
+            <th>Potongan</th>
+            <th>Sisa</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {{range .Data.Slip.PotonganKasbonRincian}}
+          <tr>
+            <td>#{{.KasbonID}}</td>
+            <td>{{tanggal .TanggalPengajuan}}</td>
+            <td>{{rupiah .NominalKasbon}}</td>
+            <td>{{rupiah .NominalPotongan}}</td>
+            <td>{{rupiah .SisaKasbon}}</td>
+            <td>{{.StatusKasbon}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+    {{end}}
+
+    <!-- RINCIAN KOREKSI -->
+    {{if .Data.Slip.KoreksiRincian}}
+    <section class="slip-extra">
+      <h4>Rincian Koreksi Gaji</h4>
+
+      <table class="slip-extra-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Jenis Koreksi</th>
+            <th>Nominal</th>
+            <th>Alasan</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {{range .Data.Slip.KoreksiRincian}}
+          <tr>
+            <td>#{{.ID}}</td>
+            <td>{{.JenisKoreksi}}</td>
+            <td>{{rupiah .Nominal}}</td>
+            <td>{{.Alasan}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+    {{end}}
+
+    <!-- TANDA TANGAN -->
+    <footer class="slip-signature">
+      <div class="slip-signature__block">
+        <p>Mengetahui,</p>
+        <p class="slip-signature__role">Pimpinan</p>
+        <div class="slip-signature__space"></div>
+        <strong>Konveksi Mitra Jaya</strong>
+      </div>
+    </footer>
+
+    <div class="slip-paper__footer">
+      Dokumen ini diterbitkan secara otomatis oleh Sistem Penggajian
+      Konveksi Mitra Jaya.
+    </div>
+
+  </div>
+</section>
+{{end}}

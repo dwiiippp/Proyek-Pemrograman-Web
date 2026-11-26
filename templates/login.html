@@ -1,0 +1,67 @@
+{{define "content"}}
+<section class="auth-card">
+  <header class="auth-card__header">
+    <div class="auth-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </div>
+    <h1 class="auth-card__title">Konveksi Mitra Jaya</h1>
+    <p class="auth-card__subtitle">Masuk ke Sistem Informasi Penggajian</p>
+  </header>
+
+  {{if .Error}}
+  <div class="auth-feedback auth-feedback--error" role="alert" aria-live="assertive">
+    <span class="auth-feedback__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 8v4"></path>
+        <path d="M12 16h.01"></path>
+      </svg>
+    </span>
+    <span class="auth-feedback__content">
+      <strong class="auth-feedback__title">Tidak dapat masuk</strong>
+      <span class="auth-feedback__message">{{.Error}}</span>
+    </span>
+  </div>
+  {{end}}
+
+  {{if .Flash}}
+  <div class="auth-feedback auth-feedback--success" role="status" aria-live="polite">
+    <span class="auth-feedback__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="m8 12 2.5 2.5L16 9"></path>
+      </svg>
+    </span>
+    <span class="auth-feedback__content">
+      <strong class="auth-feedback__title">Informasi</strong>
+      <span class="auth-feedback__message">{{.Flash}}</span>
+    </span>
+  </div>
+  {{end}}
+
+  <form class="login-form" method="post" action="/login">
+    <div class="form-field">
+      <label class="form-label" for="email">Email</label>
+      <div class="input-wrap">
+        <span class="input-icon" aria-hidden="true">✉</span>
+        <input class="form-input" id="email" name="email" type="email" placeholder="nama@contoh.com" autocomplete="username" required autofocus>
+      </div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="password">Password</label>
+      <div class="input-wrap">
+        <span class="input-icon" aria-hidden="true">●</span>
+        <input class="form-input" id="password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+      </div>
+    </div>
+    <button class="btn-submit" type="submit">
+      <span>Masuk ke Portal</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </button>
+  </form>
+  <footer class="auth-card__footer">Gunakan email dan password akun yang telah terdaftar.</footer>
+</section>
+{{end}}

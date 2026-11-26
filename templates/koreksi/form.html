@@ -1,0 +1,118 @@
+{{define "content"}}
+<div class="card koreksi-page">
+  <header class="koreksi-page__header">
+    <h2>Tambah Koreksi Gaji</h2>
+    <p>
+      Koreksi digunakan untuk menyesuaikan penghasilan pekerja
+      dari periode sebelumnya ke periode yang masih terbuka.
+    </p>
+  </header>
+
+  {{if and .Data.OpsiGajiSumber .Data.PeriodeTerbuka}}
+  <form class="koreksi-form" method="POST" action="/admin/koreksi">
+
+    <div class="koreksi-form__intro">
+      <h3>Informasi Koreksi</h3>
+      <p>Lengkapi informasi berikut dengan benar.</p>
+    </div>
+
+    <div class="koreksi-form__grid">
+
+      <label class="koreksi-form__field" for="gaji_sumber_id">
+        <span>Gaji Sumber <small>(Periode Ditutup)</small></span>
+        <select id="gaji_sumber_id" name="gaji_sumber_id" required>
+          <option value="">Pilih gaji sumber</option>
+          {{range .Data.OpsiGajiSumber}}
+          <option value="{{.GajiID}}"
+            {{if eq $.Data.Form.GajiSumberID .GajiID}}selected{{end}}>
+            {{.NamaPekerja}} ({{.NIK}} · {{.KategoriKerja}})
+            — {{.JenisPeriode}}
+            {{tanggal .TanggalMulai}} s.d. {{tanggal .TanggalSelesai}}
+            (Bersih: {{rupiah .GajiBersih}})
+          </option>
+          {{end}}
+        </select>
+      </label>
+
+      <label class="koreksi-form__field" for="periode_gaji_tujuan_id">
+        <span>Periode Tujuan <small>(Masih Terbuka)</small></span>
+        <select id="periode_gaji_tujuan_id"
+                name="periode_gaji_tujuan_id" required>
+          <option value="">Pilih periode tujuan</option>
+          {{range .Data.PeriodeTerbuka}}
+          <option value="{{.ID}}"
+            {{if eq $.Data.Form.PeriodeTujuanID .ID}}selected{{end}}>
+            #{{.ID}} · {{.JenisPeriode}}
+            ({{tanggal .TanggalMulai}} s.d. {{tanggal .TanggalSelesai}})
+          </option>
+          {{end}}
+        </select>
+      </label>
+
+      <label class="koreksi-form__field" for="jenis_koreksi">
+        <span>Jenis Koreksi</span>
+        <select id="jenis_koreksi" name="jenis_koreksi" required>
+          <option value="">Pilih jenis koreksi</option>
+          <option value="tambah"
+            {{if eq .Data.Form.JenisKoreksi "tambah"}}selected{{end}}>
+            Tambah (+)
+          </option>
+          <option value="kurang"
+            {{if eq .Data.Form.JenisKoreksi "kurang"}}selected{{end}}>
+            Kurang (-)
+          </option>
+        </select>
+      </label>
+
+      <label class="koreksi-form__field" for="nominal">
+        <span>Nominal Koreksi (Rp)</span>
+        <input type="number"
+               id="nominal"
+               name="nominal"
+               min="0.01"
+               step="0.01"
+               placeholder="Contoh: 50000"
+               value="{{.Data.Form.Nominal}}"
+               required>
+      </label>
+
+      <label class="koreksi-form__field koreksi-form__field--full"
+             for="alasan">
+        <span>Alasan Koreksi</span>
+        <textarea id="alasan"
+                  name="alasan"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Tuliskan alasan penyesuaian gaji secara jelas..."
+                  required>{{.Data.Form.Alasan}}</textarea>
+        <small class="koreksi-form__hint">
+          Maksimal 2.000 karakter.
+        </small>
+      </label>
+
+    </div>
+
+    <div class="koreksi-form__actions">
+      <a href="/admin/koreksi" class="koreksi-form__back">
+        Kembali
+      </a>
+      <button class="btn" type="submit">
+        Simpan Koreksi
+      </button>
+    </div>
+
+  </form>
+
+  {{else}}
+  <div class="integration-empty">
+    {{if not .Data.OpsiGajiSumber}}
+      <p>Belum ada data gaji dari periode yang ditutup untuk dikoreksi.</p>
+    {{end}}
+    {{if not .Data.PeriodeTerbuka}}
+      <p>Belum ada periode gaji berstatus terbuka sebagai tujuan koreksi.</p>
+    {{end}}
+    <a href="/admin/koreksi">Kembali ke Daftar Koreksi</a>
+  </div>
+  {{end}}
+</div>
+{{end}}

@@ -1,0 +1,25 @@
+{{define "content"}}
+
+<div class="card app-error-page">
+
+  <div class="app-error-heading">
+    <span class="app-error-icon">!</span>
+    <div>
+      <h2>{{.Title}}</h2>
+      <p>Permintaan tidak dapat diproses.</p>
+    </div>
+  </div>
+
+  <div class="app-error-message">
+    {{.Error}}
+  </div>
+
+  <div class="app-error-actions">
+    <a href="/" class="worker-button worker-button--secondary">
+      Kembali ke Beranda
+    </a>
+  </div>
+
+</div>
+
+{{end}}

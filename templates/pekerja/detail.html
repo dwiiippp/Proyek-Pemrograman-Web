@@ -1,0 +1,143 @@
+{{define "content"}}
+
+<div class="worker-detail-page">
+
+  <header class="worker-page-head worker-detail-page-head">
+    <div class="worker-page-head__content">
+      <h1>{{.Title}}</h1>
+      <p>Informasi lengkap identitas dan status pekerja.</p>
+    </div>
+
+    <a href="/admin/pekerja" class="worker-button worker-button--secondary">
+      Kembali ke Daftar
+    </a>
+  </header>
+
+  <section class="card worker-detail-card">
+
+    {{with .Data}}
+
+    <div class="worker-detail-heading">
+      <div>
+        <h2>Informasi Pekerja</h2>
+        <p>Data identitas dan informasi kepegawaian.</p>
+      </div>
+
+      {{if eq .Status "aktif"}}
+      <span class="worker-detail-status worker-detail-status--active">
+        Aktif
+      </span>
+      {{else}}
+      <span class="worker-detail-status worker-detail-status--inactive">
+        {{.Status}}
+      </span>
+      {{end}}
+    </div>
+
+    <dl class="worker-detail-grid">
+
+      <div class="worker-detail-item">
+        <dt>NIK</dt>
+        <dd>{{.NIK}}</dd>
+      </div>
+
+      <div class="worker-detail-item">
+        <dt>Nama Lengkap</dt>
+        <dd>{{.Nama}}</dd>
+      </div>
+
+      <div class="worker-detail-item">
+        <dt>Email</dt>
+        <dd class="worker-detail-email">{{.Email}}</dd>
+      </div>
+
+      <div class="worker-detail-item">
+        <dt>Kategori Kerja</dt>
+        <dd>
+          <span class="contract-pill {{if eq .KategoriKerja "bulanan"}}contract-pill--bulanan{{else}}contract-pill--harian{{end}}">
+            {{.KategoriKerja}}
+          </span>
+        </dd>
+      </div>
+
+      <div class="worker-detail-item">
+        <dt>Tanggal Masuk</dt>
+        <dd>{{.TanggalMasuk.Format "02-01-2006"}}</dd>
+      </div>
+
+      <div class="worker-detail-item">
+        <dt>Tanggal Keluar</dt>
+        <dd>
+          {{if .TanggalKeluar}}
+            {{.TanggalKeluar.Format "02-01-2006"}}
+          {{else}}
+            -
+          {{end}}
+        </dd>
+      </div>
+
+      <div class="worker-detail-item">
+        <dt>Status Pekerja</dt>
+        <dd>{{.Status}}</dd>
+      </div>
+
+    </dl>
+
+    <div class="worker-detail-actions">
+
+      <a
+        href="/admin/pekerja/{{.ID}}/edit"
+        class="worker-button worker-button--primary"
+      >
+        Edit Pekerja
+      </a>
+
+      <a
+        href="/admin/pekerja/{{.ID}}/upah"
+        class="worker-button worker-button--secondary"
+      >
+        Riwayat Upah
+      </a>
+
+      {{if eq .Status "aktif"}}
+
+      <form
+        method="POST"
+        action="/admin/pekerja/{{.ID}}/nonaktifkan"
+        class="worker-deactivate-form"
+      >
+
+        <label class="worker-deactivate-confirm">
+          <input type="checkbox" required>
+          <span>
+            Saya yakin ingin menonaktifkan pekerja ini.
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          class="worker-button worker-button--danger"
+        >
+          Nonaktifkan Pekerja
+        </button>
+
+      </form>
+
+      {{end}}
+
+      <a
+        href="/admin/pekerja"
+        class="worker-button worker-button--secondary"
+      >
+        Kembali ke Daftar Pekerja
+      </a>
+
+    </div>
+
+    {{end}}
+
+  </section>
+
+</div>
+
+{{end}}

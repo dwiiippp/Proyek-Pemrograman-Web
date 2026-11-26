@@ -1,0 +1,143 @@
+{{define "content"}}
+
+<header class="integration-page-head worker-page-head">
+  <div class="worker-page-head__content">
+    <h1>Data Pekerja</h1>
+    <p>Daftar pekerja yang terdaftar pada sistem penggajian Mitra Jaya.</p>
+  </div>
+
+  <a class="worker-button worker-button--primary worker-add-button"
+    href="/admin/pekerja/baru">
+    <span aria-hidden="true">+</span>
+    Tambah Pekerja
+  </a>
+</header>
+
+<section class="admin-card worker-list-card">
+
+  <div class="admin-card__header worker-list-card__header">
+    <div class="worker-list-card__heading">
+      <h2 class="admin-card__title">Daftar Pekerja</h2>
+      <p class="admin-card__subtitle">
+        Informasi identitas, kategori kerja, tanggal masuk, dan status pekerja.
+      </p>
+    </div>
+
+    <span class="integration-status worker-count">
+      {{len .Data}} pekerja
+    </span>
+  </div>
+
+  {{if .Data}}
+
+  <div class="admin-table-wrap worker-table-wrap">
+
+    <table class="admin-table worker-table">
+
+      <thead>
+        <tr>
+          <th scope="col">NIK</th>
+          <th scope="col">Nama Pekerja</th>
+          <th scope="col">Email</th>
+          <th scope="col">Kategori</th>
+          <th scope="col">Tanggal Masuk</th>
+          <th scope="col">Status</th>
+          <th scope="col">Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {{range .Data}}
+
+        <tr>
+
+          <td data-label="NIK">
+            <span class="nik-code">{{.NIK}}</span>
+          </td>
+
+          <td data-label="Nama Pekerja">
+            <div class="worker-cell">
+              <span class="worker-avatar worker-avatar--ice">
+                KMJ
+              </span>
+
+              <span class="worker-cell__info">
+                <strong class="worker-name">{{.Nama}}</strong>
+                <small class="worker-meta">{{.KategoriKerja}}</small>
+              </span>
+            </div>
+          </td>
+
+          <td data-label="Email" class="worker-email">
+            {{.Email}}
+          </td>
+
+          <td data-label="Kategori">
+            <span class="contract-pill {{if eq .KategoriKerja "bulanan"}}contract-pill--bulanan{{else}}contract-pill--harian{{end}}">
+              {{.KategoriKerja}}
+            </span>
+          </td>
+
+          <td data-label="Tanggal Masuk">
+            {{tanggal .TanggalMasuk}}
+          </td>
+
+          <td data-label="Status">
+            {{if eq .Status "aktif"}}
+              <span class="integration-status integration-status--ok">
+                Aktif
+              </span>
+            {{else}}
+              <span class="integration-status integration-status--off">
+                {{.Status}}
+              </span>
+            {{end}}
+          </td>
+
+          <td data-label="Aksi">
+            <div class="integration-actions worker-row-actions">
+
+              <a href="/admin/pekerja/{{.ID}}">
+                Detail
+              </a>
+
+              <a href="/admin/pekerja/{{.ID}}/edit">
+                Edit
+              </a>
+
+              <a href="/admin/pekerja/{{.ID}}/upah">
+                Riwayat Upah
+              </a>
+
+            </div>
+          </td>
+
+        </tr>
+
+        {{end}}
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  {{else}}
+
+  <div class="integration-empty worker-empty">
+    <span class="worker-empty__icon" aria-hidden="true">♙</span>
+    <strong>Belum Ada Data Pekerja</strong>
+    <p>Data pekerja yang terdaftar akan ditampilkan di sini.</p>
+
+    <a class="btn-admin btn-admin--primary"
+       href="/admin/pekerja/baru">
+      + Tambah Pekerja
+    </a>
+  </div>
+
+  {{end}}
+
+</section>
+
+{{end}}

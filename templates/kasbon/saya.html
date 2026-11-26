@@ -1,0 +1,21 @@
+{{define "content"}}
+<header class="page-header">
+  <div><p class="page-greeting__date">PORTAL PEKERJA / KEUANGAN</p><h1 class="page-header-stacked__title">Kasbon Saya</h1><p class="page-header-stacked__subtitle">Ajukan kasbon dan pantau sisa pengajuan yang tercatat pada akun Anda.</p></div>
+  <a class="btn btn--emerald" href="/pekerja/kasbon/baru">+ Ajukan Kasbon</a>
+</header>
+<section class="card">
+  <div class="card__header"><h2 class="card__title card__title--emerald">Riwayat Pengajuan Kasbon</h2></div>
+  {{if .Data.Kasbon}}
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead><tr><th>Tanggal</th><th>Nominal</th><th>Sisa</th><th>Status</th><th>Keterangan</th></tr></thead>
+      <tbody>{{range .Data.Kasbon}}
+        <tr><td>{{tanggal .TanggalPengajuan}}</td><td><span class="amount-nominal">{{rupiah .Nominal}}</span></td><td><span class="amount-remaining">{{rupiah .Sisa}}</span></td><td><span class="badge badge--pill badge--neutral">{{.Status}}</span></td><td>{{if .Keterangan.Valid}}{{.Keterangan.String}}{{else}}-{{end}}</td></tr>
+      {{end}}</tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="integration-empty">Belum ada riwayat kasbon pada akun Anda.</div>
+  {{end}}
+</section>
+{{end}}

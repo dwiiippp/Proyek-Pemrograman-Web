@@ -1,0 +1,132 @@
+{{define "content"}}
+<div class="absensi-page">
+
+  <header class="absensi-head">
+
+    <div class="absensi-head__title-group">
+
+      <p class="absensi-eyebrow">
+        PORTAL ADMIN / PRESENSI
+      </p>
+
+      <h1 class="absensi-title">
+        Absensi &amp; Validasi Harian
+      </h1>
+
+      <p class="absensi-subtitle">
+        Tinjau data presensi per tanggal. Validasi harian
+        akan mengunci perubahan presensi pada tanggal tersebut.
+      </p>
+
+    </div>
+
+  </header>
+
+  <section class="admin-card absensi-table-card">
+
+    <div class="absensi-table-card__head">
+
+      <div>
+        <h2 class="absensi-table-card__title">
+          Daftar Tanggal Presensi
+        </h2>
+
+        <p class="admin-card__subtitle">
+          Pilih tanggal untuk memeriksa presensi pekerja
+          dan menentukan keputusan validasi.
+        </p>
+      </div>
+
+    </div>
+
+    {{if .Data.Hari}}
+
+    <div class="admin-table-wrap absensi-date-table-wrap">
+
+      <table class="admin-table absensi-table absensi-date-table">
+
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Jumlah Presensi</th>
+            <th>Menunggu</th>
+            <th>Status Hari</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {{range .Data.Hari}}
+
+          <tr>
+
+            <td data-label="Tanggal">
+              <strong>{{tanggal .Tanggal}}</strong>
+            </td>
+
+            <td data-label="Jumlah Presensi">
+              {{.Jumlah}}
+            </td>
+
+            <td data-label="Menunggu">
+              {{.Menunggu}}
+            </td>
+
+            <td data-label="Status Hari">
+
+              {{if .Ditutup}}
+
+                <span class="integration-status integration-status--ok">
+                  Ditutup
+                </span>
+
+              {{else if gt .Menunggu 0}}
+
+                <span class="integration-status integration-status--wait">
+                  Menunggu validasi
+                </span>
+
+              {{else}}
+
+                <span class="integration-status">
+                  Belum ditutup
+                </span>
+
+              {{end}}
+
+            </td>
+
+            <td data-label="Aksi">
+
+              <a
+                class="btn-admin btn-admin--sm absensi-detail-button"
+                href="/admin/validasi/{{.Tanggal.Format "2006-01-02"}}"
+              >
+                Periksa Detail
+              </a>
+
+            </td>
+
+          </tr>
+
+          {{end}}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    {{else}}
+
+    <div class="integration-empty">
+      Belum ada tanggal presensi yang dapat divalidasi.
+    </div>
+
+    {{end}}
+
+  </section>
+
+</div>
+{{end}}

@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Login Page Styles — Konveksi Mitra Jaya
+   ========================================================================== */
+
+.page-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(0deg, #F8FAFC, #F8FAFC), #FFFFFF;
+}
+
+.login-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 20px;
+}
+
+/* Authentication Card */
+.auth-card {
+  width: 100%;
+  max-width: 448px;
+  background: var(--white);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.auth-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 32px 24px;
+  gap: 6px;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.7) 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.auth-card__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sky-50);
+  border: 1px solid var(--sky-100);
+  border-radius: var(--radius-lg);
+  color: var(--sky-600);
+}
+
+.auth-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.auth-card__title {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+  color: var(--slate-900);
+}
+
+.auth-card__subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--slate-500);
+}
+
+/* Login Form */
+.login-form {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Role Selector Segment (Pure CSS Radio Group) */
+.role-segment {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.role-segment__label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.role-segment__track {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 4px;
+  gap: 6px;
+  background: var(--slate-100);
+  border-radius: var(--radius-md);
+}
+
+.role-segment__option {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--slate-600);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.role-segment__option:hover {
+  color: var(--slate-800);
+}
+
+.role-segment__radio:checked + .role-segment__option {
+  background: var(--white);
+  border-color: rgba(226, 232, 240, 0.5);
+  box-shadow: var(--shadow-xs);
+  font-weight: 600;
+  color: var(--sky-700);
+}
+
+.role-segment__radio:focus-visible + .role-segment__option {
+  outline: 2px solid var(--sky-500);
+  outline-offset: 1px;
+}
+
+/* Form Fields */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--slate-700);
+}
+
+.form-link {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sky-600);
+  text-decoration: none;
+}
+
+.form-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--slate-400);
+  pointer-events: none;
+}
+
+.input-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.form-input {
+  width: 100%;
+  height: 42px;
+  padding: 10px 14px 10px 40px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--slate-900);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-input--with-trailing {
+  padding-right: 40px;
+}
+
+.form-input::placeholder {
+  color: var(--slate-400);
+}
+
+.form-input:focus {
+  background: var(--white);
+  border-color: var(--sky-500);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  outline: none;
+}
+
+.input-trailing {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--slate-400);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  transition: color 150ms ease;
+}
+
+.input-trailing:hover {
+  color: var(--slate-600);
+}
+
+.input-trailing svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Remember Device Row */
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.remember-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--sky-600);
+  border: 1px solid var(--slate-300);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.remember-label {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--slate-600);
+  cursor: pointer;
+}
+
+/* Submit Button */
+.btn-submit {
+  width: 100%;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--slate-800);
+  color: var(--white);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.btn-submit:hover {
+  background: var(--slate-900);
+}
+
+.btn-submit:active {
+  transform: scale(0.99);
+}
+
+.btn-submit svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Card Footer */
+.auth-card__footer {
+  padding: 14px 32px;
+  background: rgba(248, 250, 252, 0.7);
+  border-top: 1px solid var(--slate-100);
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate-500);
+}
+
+.auth-card__footer a {
+  color: var(--sky-600);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-card__footer a:hover {
+  color: var(--sky-700);
+}
+
+/* Mobile Card Spacing */
+@media (max-width: 480px) {
+  .login-main {
+    padding: 32px 16px;
+  }
+
+  .auth-card__header {
+    padding: 24px 20px 20px;
+  }
+
+  .login-form {
+    padding: 24px 20px;
+  }
+
+  .auth-card__footer {
+    padding: 14px 20px;
+  }
+}
+
+
+/* Login feedback: alerts stay inside the authentication card. */
+.auth-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 20px 32px 0;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.auth-feedback--error {
+  color: #9f1239;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.auth-feedback--success {
+  color: #166534;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.auth-feedback__icon {
+  display: inline-flex;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.auth-feedback__icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.auth-feedback__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.auth-feedback__title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.auth-feedback__message {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+@media (max-width: 480px) {
+  .auth-feedback {
+    margin: 18px 20px 0;
+    padding: 11px 12px;
+  }
+}

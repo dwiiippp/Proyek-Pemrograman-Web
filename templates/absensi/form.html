@@ -1,0 +1,135 @@
+{{define "content"}}
+<div class="presensi-page">
+
+  <header class="page-header presensi-page-header">
+    <div>
+      <h1 class="page-header__title">Presensi</h1>
+      <p class="page-greeting__date">
+        PORTAL PEKERJA &middot; CATATAN KEHADIRAN
+      </p>
+    </div>
+
+    <a class="btn btn--outline presensi-header-button"
+       href="/pekerja/absensi/riwayat">
+      Lihat Riwayat
+    </a>
+  </header>
+
+  <section class="card presensi-card">
+
+    <div class="card__header">
+      <h2 class="card__title card__title--emerald">
+        Presensi Mandiri
+      </h2>
+    </div>
+
+    <div class="presensi-card__body">
+
+      <p class="presensi-description">
+        Catat jam masuk dan jam keluar sesuai jadwal kerja.
+        Data yang dikirim akan menunggu validasi admin.
+      </p>
+
+      {{if .Data.Jadwal}}
+
+      <form class="presensi-form"
+            method="post"
+            action="/pekerja/absensi">
+
+        <div class="presensi-details">
+
+          <div class="presensi-field">
+            <label class="presensi-row__label" for="jadwal_id">
+              Jadwal Kerja
+            </label>
+
+            <select id="jadwal_id"
+                    name="jadwal_id"
+                    class="presensi-select"
+                    required>
+
+              <option value="">
+                Pilih tanggal dan shift
+              </option>
+
+              {{range .Data.Jadwal}}
+              <option value="{{.ID}}">
+                {{tanggal .Tanggal}} &middot;
+                {{.NamaShift}}
+                ({{.JamMasukShift}}&ndash;{{.JamKeluarShift}})
+              </option>
+              {{end}}
+
+            </select>
+          </div>
+
+          <div class="presensi-row">
+
+            <label class="presensi-row__label" for="jam_masuk">
+              Jam Masuk Aktual
+            </label>
+
+            <div class="presensi-row__value">
+              <input
+                class="time-input"
+                id="jam_masuk"
+                type="time"
+                name="jam_masuk"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="presensi-row">
+
+            <label class="presensi-row__label" for="jam_keluar">
+              Jam Keluar Aktual
+            </label>
+
+            <div class="presensi-row__value">
+              <input
+                class="time-input"
+                id="jam_keluar"
+                type="time"
+                name="jam_keluar"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="policy-note">
+            <span class="policy-note__icon" aria-hidden="true">i</span>
+            <p>
+              Pastikan jadwal dan jam aktual sudah benar
+              sebelum mengirim presensi.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="presensi-actions">
+          <button class="btn-checkout" type="submit">
+            Kirim Presensi
+          </button>
+        </div>
+
+      </form>
+
+      {{else}}
+
+      <div class="integration-empty">
+        Tidak ada jadwal yang dapat diinputkan.
+        Jadwal mungkin belum tersedia, sudah memiliki presensi,
+        atau tanggalnya telah ditutup.
+      </div>
+
+      {{end}}
+
+    </div>
+
+  </section>
+
+</div>
+{{end}}

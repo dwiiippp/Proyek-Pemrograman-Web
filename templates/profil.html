@@ -1,0 +1,32 @@
+{{define "content"}}
+<header class="page-header profile-page-header">
+  <div>
+    <p class="page-greeting__date">PORTAL PEKERJA / PROFIL</p>
+    <h1>Profil Saya</h1>
+    <p class="page-header__description">Informasi identitas pekerja yang terdaftar pada sistem.</p>
+  </div>
+</header>
+
+<section class="card profile-card">
+  <div class="card__header">
+    <h2 class="card__title">Informasi Pribadi</h2>
+  </div>
+
+  <div class="card__body profile-card__body">
+    <dl class="detail-list profile-details">
+      <div class="detail-list__row">
+        <dt class="detail-list__term">NIK</dt>
+        <dd class="detail-list__val">{{.Data.NIK}}</dd>
+      </div>
+      <div class="detail-list__row">
+        <dt class="detail-list__term">Nama Lengkap</dt>
+        <dd class="detail-list__val">{{.Data.Nama}}</dd>
+      </div>
+      <div class="detail-list__row">
+        <dt class="detail-list__term">Kategori Kerja</dt>
+        <dd class="detail-list__val">{{.Data.KategoriKerja}}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+{{end}}

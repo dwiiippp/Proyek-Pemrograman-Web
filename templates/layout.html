@@ -1,0 +1,62 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2942">
+  <title>{{.Title}} · Konveksi Mitra Jaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/global.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  {{if .User}}
+    {{if .User.IsAdmin}}
+      <link rel="stylesheet" href="/static/css/admin.css">
+      <link rel="stylesheet" href="/static/css/modules/admin.css">
+    {{else}}
+      <link rel="stylesheet" href="/static/css/portal.css">
+      <link rel="stylesheet" href="/static/css/modules/worker.css">
+    {{end}}
+  {{else}}
+    <link rel="stylesheet" href="/static/css/login.css">
+  {{end}}
+  <link rel="stylesheet" href="/static/css/design-system.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+
+  {{if .User}}
+  <link rel="stylesheet" href="/static/css/modules/slip.css">
+  {{end}}
+</head>
+<body class="{{if .User}}{{if .User.IsAdmin}}page-admin{{else}}page-portal{{end}}{{else}}page-login{{end}}">
+  {{if .User}}
+    {{template "header" .}}
+    {{if .User.IsAdmin}}
+      <div class="admin-shell">
+        {{template "sidebar" .}}
+        <div class="admin-content-col">
+          <main class="admin-main">
+            {{if .Flash}}<div class="integration-alert integration-alert--success" role="status">{{.Flash}}</div>{{end}}
+            {{if .Error}}<div class="integration-alert integration-alert--error" role="alert">{{.Error}}</div>{{end}}
+            {{template "content" .}}
+          </main>
+        </div>
+      </div>
+    {{else}}
+      <div class="portal-body">
+        {{template "sidebar" .}}
+        <main class="portal-main">
+          {{if .Flash}}<div class="integration-alert integration-alert--success" role="status">{{.Flash}}</div>{{end}}
+          {{if .Error}}<div class="integration-alert integration-alert--error" role="alert">{{.Error}}</div>{{end}}
+          {{template "content" .}}
+        </main>
+      </div>
+    {{end}}
+  {{else}}
+    <main class="login-main">
+      {{template "content" .}}
+    </main>
+  {{end}}
+  {{template "footer" .}}
+</body>
+</html>{{end}}

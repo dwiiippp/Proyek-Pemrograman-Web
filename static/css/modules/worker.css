@@ -1,0 +1,2236 @@
+/* ==========================================================================
+   WORKER MODULE STYLES
+   Consolidated from the original module stylesheets.
+   Shared typography, colors, controls and responsive behavior are defined
+   in ../design-system.css and ../responsive.css.
+   ========================================================================== */
+
+
+/* ==================== SOURCE MODULE: dashboard-pekerja.css ==================== */
+
+/* ==========================================================================
+   Dashboard Pekerja Styles — Konveksi Mitra Jaya
+   ========================================================================== */
+
+/* Greeting & Shift Banner */
+.page-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.page-greeting__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 36px;
+  color: var(--slate-800);
+}
+
+.page-greeting__title strong {
+  font-weight: 700;
+}
+
+.page-greeting__date {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--slate-500);
+}
+
+/* Primary Two-Column Grid Cards */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-xs);
+  border-radius: var(--radius-lg);
+}
+
+.info-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.info-card__heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+  color: var(--slate-800);
+}
+
+.info-card__heading svg {
+  width: 20px;
+  height: 20px;
+  color: var(--slate-600);
+  flex-shrink: 0;
+}
+
+.info-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--slate-200);
+}
+
+.info-card__meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate-400);
+}
+
+.info-card__link {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--emerald-700);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.info-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.info-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--slate-200);
+}
+
+.info-card__actions .btn--emerald {
+  flex: 1;
+}
+
+/* Detail List (dl) */
+.detail-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-list__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--slate-200);
+}
+
+.detail-list__row:last-child {
+  border-bottom: 0;
+}
+
+.detail-list__term {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--slate-500);
+}
+
+.detail-list__val {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--slate-800);
+  text-align: right;
+}
+
+.detail-list__val--medium {
+  font-weight: 500;
+}
+
+.detail-list__val--emerald {
+  color: var(--emerald-700);
+}
+
+.detail-list__val--amber {
+  font-weight: 700;
+  color: var(--amber-700);
+}
+
+.detail-list__muted {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate-400);
+}
+
+/* Attendance Check-In Box */
+.attendance-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+}
+
+.attendance-box__label {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate-400);
+}
+
+.attendance-box__time {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--emerald-800);
+}
+
+/* Weekly Summary Section */
+.summary-section {
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-section__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-tile {
+  padding: 14px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-tile--highlight {
+  background: rgba(236, 253, 245, 0.6);
+  border-color: var(--emerald-200);
+}
+
+.stat-tile__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--slate-500);
+}
+
+.stat-tile--highlight .stat-tile__label {
+  font-weight: 500;
+  color: var(--emerald-800);
+}
+
+.stat-tile__value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--slate-800);
+}
+
+.stat-tile--highlight .stat-tile__value {
+  color: var(--emerald-700);
+}
+
+.stat-tile__sub {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--slate-400);
+}
+
+.stat-tile__sub--slate {
+  color: var(--slate-500);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-greeting__title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-card {
+    padding: 18px;
+  }
+
+  .detail-list__row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .detail-list__val {
+    text-align: left;
+  }
+
+  .shift-pill {
+    white-space: normal;
+  }
+}
+
+/* ==================== SOURCE MODULE: jadwal.css ==================== */
+
+/* ==========================================================
+   JADWAL KERJA
+   Sistem Informasi Penggajian Konveksi Mitra Jaya
+
+   Desktop, tablet, smartphone.
+   CSS only - tanpa JavaScript.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL PAGE
+   ========================================================== */
+
+.jadwal-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 18px;
+}
+
+.jadwal-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+.jadwal-page-head__content {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.jadwal-page-head h1 {
+    margin: 0;
+    color: #102b46;
+    font-size: 24px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.jadwal-page-head p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.jadwal-page-head--worker {
+    justify-content: flex-start;
+}
+
+
+/* ==========================================================
+   2. BUTTON
+   ========================================================== */
+
+.jadwal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 10px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.jadwal-button--primary,
+.jadwal-button--primary:visited {
+    background: #123653;
+    border-color: #123653;
+    color: #ffffff;
+}
+
+.jadwal-button--primary:hover {
+    background: #1c527c;
+    border-color: #1c527c;
+    color: #ffffff;
+}
+
+.jadwal-button--secondary,
+.jadwal-button--secondary:visited {
+    background: #ffffff;
+    border-color: #d8e1ec;
+    color: #334b63;
+}
+
+.jadwal-button--secondary:hover {
+    background: #f1f5f9;
+    border-color: #b9c9d9;
+    color: #173653;
+}
+
+.jadwal-add-button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-inline: 20px;
+    box-shadow: 0 2px 5px rgba(16, 43, 70, 0.10);
+}
+
+.jadwal-add-button span {
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.jadwal-button:focus-visible,
+.jadwal-action-button:focus-visible {
+    outline: 3px solid #80b4ed;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   3. LIST CARD
+   ========================================================== */
+
+.jadwal-list-card,
+.jadwal-form-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px;
+}
+
+.jadwal-section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.jadwal-section-head h2 {
+    margin: 0;
+    color: #102b46;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.jadwal-section-head p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   4. PERIOD INFORMATION
+   ========================================================== */
+
+.jadwal-period {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex: 0 0 auto;
+    padding: 9px 13px;
+
+    background: #edf4ff;
+    border: 1px solid #dce9f8;
+    border-radius: 8px;
+}
+
+.jadwal-period span {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.jadwal-period strong {
+    color: #173d60;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   5. TABLE - DESKTOP
+   ========================================================== */
+
+.admin-main .integration-table-wrap.jadwal-table-wrap,
+.portal-main .integration-table-wrap.jadwal-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-main .integration-table.jadwal-table,
+.portal-main .integration-table.jadwal-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+.admin-main .integration-table.jadwal-table th,
+.portal-main .integration-table.jadwal-table th {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.admin-main .integration-table.jadwal-table td,
+.portal-main .integration-table.jadwal-table td {
+    padding: 13px 14px;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   6. TABLE INFORMATION
+   ========================================================== */
+
+.jadwal-date,
+.jadwal-nik {
+    color: #334b63;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.jadwal-worker-name {
+    display: block;
+    color: #173653;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.jadwal-shift-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    background: #edf4ff;
+    border-radius: 20px;
+
+    color: #173d60;
+    font-size: 11px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.jadwal-time {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    background: #f1f5f9;
+    border-radius: 6px;
+
+    color: #173653;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   7. ACTION BUTTON
+   ========================================================== */
+
+.jadwal-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.jadwal-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 32px;
+    padding: 6px 12px;
+
+    background: #eff6ff;
+    border: 1px solid #cbdff7;
+    border-radius: 6px;
+
+    color: #174b79;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.jadwal-action-button:hover {
+    background: #dbeafe;
+    color: #123653;
+}
+
+
+/* ==========================================================
+   8. EMPTY STATE
+   ========================================================== */
+
+.jadwal-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 42px 20px;
+    text-align: center;
+}
+
+.jadwal-empty__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    background: #edf4ff;
+    border-radius: 50%;
+
+    color: #173d60;
+    font-size: 24px;
+}
+
+.jadwal-empty strong {
+    color: #102b46;
+    font-size: 15px;
+}
+
+.jadwal-empty p {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   9. FORM
+   ========================================================== */
+
+.jadwal-form-heading {
+    margin-bottom: 20px;
+}
+
+.admin-main .card > form.jadwal-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-main .card > form.jadwal-form > .jadwal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+    flex: initial;
+}
+
+.jadwal-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.jadwal-form-field label {
+    color: #263e56;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.jadwal-form-field input,
+.jadwal-form-field select {
+    box-sizing: border-box;
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    background: #ffffff;
+    border: 1px solid #d8e1ec;
+    border-radius: 8px;
+
+    color: #102b46;
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.jadwal-form-field input:focus,
+.jadwal-form-field select:focus {
+    border-color: #508ac2;
+    box-shadow: 0 0 0 3px rgba(80, 138, 194, 0.12);
+}
+
+.jadwal-form-field small {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   10. FORM ACTIONS
+   ========================================================== */
+
+.admin-main .card > form.jadwal-form > .jadwal-form-actions {
+    display: flex;
+    flex: initial;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding-top: 18px;
+    border-top: 1px solid #e8eef5;
+}
+
+
+/* ==========================================================
+   11. TABLET - MAXIMUM 900PX
+   ========================================================== */
+
+@media (max-width: 900px) {
+
+    .jadwal-list-card,
+    .jadwal-form-card {
+        padding: 20px;
+    }
+
+    .admin-main .integration-table.jadwal-table,
+    .portal-main .integration-table.jadwal-table {
+        min-width: 720px;
+    }
+
+}
+
+
+/* ==========================================================
+   12. SMARTPHONE - MAXIMUM 640PX
+   ========================================================== */
+
+@media (max-width: 640px) {
+
+    .jadwal-page {
+        gap: 14px;
+    }
+
+    .jadwal-page-head {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .jadwal-page-head h1 {
+        font-size: 23px;
+    }
+
+    .jadwal-add-button {
+        width: 100%;
+    }
+
+    .jadwal-list-card,
+    .jadwal-form-card {
+        padding: 15px;
+    }
+
+    .jadwal-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .jadwal-section-head h2 {
+        font-size: 16px;
+    }
+
+    .jadwal-period {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Tabel tidak lagi membutuhkan scroll horizontal */
+
+    .admin-main .integration-table-wrap.jadwal-table-wrap,
+    .portal-main .integration-table-wrap.jadwal-table-wrap {
+        overflow: visible;
+    }
+
+    .admin-main .integration-table.jadwal-table,
+    .portal-main .integration-table.jadwal-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Sembunyikan header tabel secara visual */
+
+    .admin-main .integration-table.jadwal-table thead,
+    .portal-main .integration-table.jadwal-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    /* Setiap baris menjadi kartu */
+
+    .admin-main .integration-table.jadwal-table tbody,
+    .portal-main .integration-table.jadwal-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+    }
+
+    .admin-main .integration-table.jadwal-table tbody tr,
+    .portal-main .integration-table.jadwal-table tbody tr {
+        display: block;
+        width: 100%;
+        min-width: 0;
+
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .admin-main .integration-table.jadwal-table tbody td,
+    .portal-main .integration-table.jadwal-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(95px, 0.75fr) minmax(0, 1.25fr);
+        align-items: center;
+        gap: 10px;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 11px 12px;
+
+        border-top: 1px solid #edf2f7;
+        border-bottom: 0;
+
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-main .integration-table.jadwal-table tbody td:first-child,
+    .portal-main .integration-table.jadwal-table tbody td:first-child {
+        border-top: 0;
+    }
+
+    /* Label kolom */
+
+    .admin-main .integration-table.jadwal-table tbody td::before,
+    .portal-main .integration-table.jadwal-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.4;
+
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .jadwal-worker-name {
+        font-size: 12px;
+    }
+
+    .jadwal-date,
+    .jadwal-nik {
+        font-size: 11px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .jadwal-shift-badge,
+    .jadwal-time {
+        justify-self: start;
+    }
+
+    .jadwal-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Form menjadi satu kolom */
+
+    .admin-main .card > form.jadwal-form > .jadwal-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .admin-main .card > form.jadwal-form > .jadwal-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .jadwal-form-actions .jadwal-button {
+        width: 100%;
+    }
+
+    .jadwal-page-head > .jadwal-button {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================================
+   13. SMARTPHONE KECIL - MAXIMUM 380PX
+   ========================================================== */
+
+@media (max-width: 380px) {
+
+    .jadwal-page-head h1 {
+        font-size: 21px;
+    }
+
+    .jadwal-list-card,
+    .jadwal-form-card {
+        padding: 12px;
+    }
+
+    .jadwal-period {
+        padding: 8px 10px;
+    }
+
+    .jadwal-period strong {
+        font-size: 11px;
+    }
+
+    .admin-main .integration-table.jadwal-table tbody td,
+    .portal-main .integration-table.jadwal-table tbody td {
+        grid-template-columns: minmax(80px, 0.7fr) minmax(0, 1.3fr);
+        gap: 8px;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .admin-main .integration-table.jadwal-table tbody td::before,
+    .portal-main .integration-table.jadwal-table tbody td::before {
+        font-size: 9px;
+    }
+
+    .jadwal-shift-badge,
+    .jadwal-time {
+        font-size: 10px;
+    }
+
+    .jadwal-form-field input,
+    .jadwal-form-field select {
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+    .jadwal-button {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================================
+   14. ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .jadwal-button,
+    .jadwal-form-field input,
+    .jadwal-form-field select {
+        transition: none;
+    }
+
+}
+
+/* ==================== SOURCE MODULE: presensi-pekerja.css ==================== */
+
+/* ==========================================================
+   RESPONSIVE IMPROVEMENTS - PRESENSI PEKERJA
+   ========================================================== */
+
+.presensi-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 18px;
+}
+
+.presensi-page-header {
+    width: 100%;
+    min-width: 0;
+}
+
+.presensi-description {
+    margin: 0;
+    color: var(--slate-600);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.presensi-header-button {
+    flex-shrink: 0;
+}
+
+.presensi-card,
+.presensi-history-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.presensi-card__body {
+    min-width: 0;
+}
+
+.presensi-form {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+}
+
+.presensi-details {
+    min-width: 0;
+    width: 100%;
+}
+
+.presensi-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.presensi-field label {
+    color: var(--slate-700);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.presensi-select {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--white);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-md);
+    color: var(--slate-800);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.presensi-select:focus {
+    border-color: var(--emerald-600);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    outline: none;
+}
+
+.presensi-row {
+    min-width: 0;
+}
+
+.presensi-row__value {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+.presensi-row__value .time-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 42px;
+}
+
+.presensi-actions {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+}
+
+.presensi-actions .btn-checkout {
+    min-height: 46px;
+}
+
+.policy-note__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    border: 1px solid var(--blue-500);
+    border-radius: 50%;
+    color: var(--blue-500);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Riwayat presensi */
+
+.presensi-history-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.presensi-history-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.presensi-history-table th,
+.presensi-history-table td {
+    vertical-align: middle;
+}
+
+.presensi-history-table td {
+    overflow-wrap: anywhere;
+}
+
+.presensi-note-cell {
+    max-width: 220px;
+    white-space: normal;
+}
+
+/* Tablet */
+
+@media (max-width: 960px) {
+    .presensi-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .presensi-actions {
+        max-width: none;
+    }
+}
+
+/* Smartphone */
+
+@media (max-width: 640px) {
+
+    .presensi-page {
+        gap: 14px;
+    }
+
+    .presensi-page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .presensi-page-header > div {
+        min-width: 0;
+    }
+
+    .presensi-page-header .page-header__title {
+        font-size: 22px;
+        line-height: 29px;
+    }
+
+    .presensi-header-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .presensi-card__body {
+        padding: 16px;
+    }
+
+    .presensi-form {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .presensi-details {
+        gap: 16px;
+    }
+
+    .presensi-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .presensi-row__label {
+        min-width: 0;
+        width: 100%;
+        color: var(--slate-700);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .presensi-row__value {
+        width: 100%;
+        flex: initial;
+    }
+
+    .presensi-row__value .time-input {
+        width: 100%;
+    }
+
+    .presensi-select {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .presensi-actions {
+        width: 100%;
+    }
+
+    .presensi-actions .btn-checkout {
+        width: 100%;
+    }
+
+    /* Riwayat menjadi kartu */
+
+    .presensi-history-wrap {
+        overflow: visible;
+    }
+
+    .presensi-history-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .presensi-history-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .presensi-history-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+    }
+
+    .presensi-history-table tbody tr {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .presensi-history-table tbody td {
+        display: grid;
+        grid-template-columns: minmax(95px, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--slate-100);
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .presensi-history-table tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .presensi-history-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--slate-500);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .presensi-note-cell {
+        max-width: none;
+    }
+
+}
+
+/* Smartphone kecil */
+
+@media (max-width: 380px) {
+
+    .presensi-card__body {
+        padding: 13px;
+    }
+
+    .presensi-history-table tbody td {
+        grid-template-columns: minmax(78px, 0.75fr) minmax(0, 1.25fr);
+        gap: 8px;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .presensi-history-table tbody td::before {
+        font-size: 9px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .presensi-page *,
+    .presensi-page *::before,
+    .presensi-page *::after {
+        transition: none !important;
+    }
+}
+
+/* ==================== SOURCE MODULE: kasbon-pekerja.css ==================== */
+
+/* ==========================================================================
+   Kasbon Pekerja Styles — Konveksi Mitra Jaya
+   ========================================================================== */
+
+/* Stacked Page Header */
+.page-header-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.page-header-stacked__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+  color: var(--slate-900);
+}
+
+.page-header-stacked__subtitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--slate-500);
+}
+
+/* Kasbon Form */
+.kasbon-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.kasbon-nominal-field {
+  width: 100%;
+  max-width: 448px;
+}
+
+.kasbon-reason-field {
+  width: 100%;
+  max-width: 672px;
+}
+
+.policy-callout {
+  width: 100%;
+  max-width: 672px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(255, 251, 235, 0.8);
+  border: 1px solid rgba(253, 230, 138, 0.8);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  line-height: 20px;
+  color: #451A03;
+}
+
+.policy-callout svg {
+  width: 16px;
+  height: 16px;
+  color: var(--amber-600);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.policy-callout p {
+  margin: 0;
+}
+
+.policy-callout strong {
+  font-weight: 700;
+}
+
+.kasbon-actions {
+  padding-top: 4px;
+}
+
+.btn-submit-kasbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 24px;
+  background: var(--emerald-600);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.btn-submit-kasbon:hover {
+  background: var(--emerald-700);
+}
+
+.btn-submit-kasbon:active {
+  transform: scale(0.99);
+}
+
+.btn-submit-kasbon svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Table Helpers */
+.card__title--emerald svg {
+  color: var(--emerald-600);
+}
+
+.amount-nominal {
+  font-weight: 600;
+  color: var(--slate-900);
+}
+
+.is-soft .amount-nominal {
+  color: var(--slate-700);
+}
+
+.amount-deduction {
+  font-weight: 500;
+  color: var(--amber-700);
+}
+
+.amount-remaining {
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.amount-paid {
+  font-weight: 700;
+  color: var(--emerald-600);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .kasbon-form {
+    padding: 16px;
+  }
+
+  .card__header {
+    padding: 14px 16px;
+  }
+
+  .btn-submit-kasbon {
+    width: 100%;
+  }
+}
+
+/* ==================== SOURCE MODULE: slip-gaji-pekerja.css ==================== */
+
+/* ==========================================================================
+   Slip Gaji Pekerja Styles & Print Sheet — Konveksi Mitra Jaya
+   ========================================================================== */
+
+/* Page Header */
+.slip-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slip-header__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.6px;
+  color: var(--slate-900);
+}
+
+.slip-header__subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--slate-500);
+}
+
+/* Filter / Selector Toolbar */
+.slip-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+}
+
+.slip-filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.slip-filter-form__label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--slate-700);
+  white-space: nowrap;
+}
+
+.slip-filter-form__select {
+  flex: 1;
+  max-width: 384px;
+  min-width: 220px;
+}
+
+.btn-filter {
+  height: 38px;
+  padding: 0 14px;
+  background: var(--slate-800);
+  border: 1px solid var(--slate-800);
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.btn-filter:hover {
+  background: var(--slate-900);
+}
+
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 8px 16px;
+  background: var(--white);
+  border: 1px solid var(--slate-300);
+  box-shadow: var(--shadow-xs);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--slate-700);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-print:hover {
+  background: var(--slate-100);
+  border-color: var(--slate-400);
+}
+
+.btn-print svg {
+  width: 16px;
+  height: 16px;
+  color: var(--slate-600);
+  flex-shrink: 0;
+}
+
+/* Slip Gaji Voucher Card */
+.slip-voucher {
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 36px 32px 32px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-300);
+  box-shadow: var(--shadow-xs);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Voucher Header */
+.voucher-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.voucher-header__company {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--slate-900);
+}
+
+.voucher-header__doc {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--emerald-800);
+}
+
+.voucher-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  background: var(--emerald-100);
+  border: 1px solid var(--emerald-300);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--emerald-800);
+}
+
+/* Employee Info Grid */
+.voucher-meta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.voucher-meta__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.voucher-meta__label {
+  min-width: 76px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--slate-500);
+}
+
+.voucher-meta__val {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--slate-800);
+}
+
+.voucher-meta__val--bold {
+  font-weight: 700;
+}
+
+.voucher-meta__val--mono {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+/* Breakdown Sections */
+.voucher-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.breakdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdown-group__heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.heading-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.heading-dot--emerald {
+  background: var(--emerald-500);
+}
+
+.heading-dot--rose {
+  background: var(--rose-500);
+}
+
+.breakdown-box {
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--slate-700);
+}
+
+.breakdown-row__desc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+
+.breakdown-row__note {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate-500);
+}
+
+.breakdown-row__amount {
+  font-weight: 500;
+  color: var(--slate-700);
+  white-space: nowrap;
+}
+
+.breakdown-row__amount--deduct {
+  color: var(--rose-600);
+}
+
+.breakdown-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--slate-200);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--slate-900);
+}
+
+.breakdown-total__deduct {
+  color: var(--rose-700);
+  white-space: nowrap;
+}
+
+/* Take Home Pay Banner */
+.take-home-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 20px;
+  background: var(--emerald-600);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--white);
+}
+
+.take-home-banner__kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--emerald-100);
+}
+
+.take-home-banner__label {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--white);
+}
+
+.take-home-banner__amount {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 36px;
+  letter-spacing: -0.75px;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+/* Signatures Footer */
+.voucher-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--slate-200);
+  text-align: center;
+}
+
+.signature-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+}
+
+.signature-col__role {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--slate-600);
+}
+
+.signature-col__name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--slate-800);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .slip-voucher {
+    padding: 24px 18px;
+  }
+
+  .voucher-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .take-home-banner__amount {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .btn-print {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (F-11 / BR-12)
+   ========================================================================== */
+
+@media print {
+  .portal-header,
+  .portal-sidebar,
+  .portal-footer,
+  .slip-header,
+  .slip-toolbar {
+    display: none !important;
+  }
+
+  .page-portal,
+  .portal-body,
+  .portal-main {
+    background: #FFFFFF;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+    min-height: auto;
+    display: block;
+  }
+
+  .slip-voucher {
+    max-width: 100%;
+    border: 1px solid #CBD5E1;
+    box-shadow: none;
+    background: #FFFFFF;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .take-home-banner,
+  .voucher-status,
+  .heading-dot {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+
+/* ==================== SHARED PRESENSI FORM BASE ==================== */
+/* Form layout is kept here because these classes belong to the worker
+   attendance feature; typography and controls remain shared globally. */
+
+.presensi-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 24px 24px;
+}
+
+.presensi-description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+.presensi-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.presensi-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.presensi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.presensi-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.portal-main .presensi-row__label {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.presensi-row__value {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.presensi-row__value .time-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+
+.presensi-select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+
+.policy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  line-height: 1.55;
+}
+
+.policy-note p {
+  margin: 0;
+}
+
+.presensi-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.presensi-actions .btn-checkout {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  background: var(--brand-primary);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.presensi-actions .btn-checkout:hover {
+  background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+@media (max-width: 960px) {
+  .presensi-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .presensi-actions {
+    justify-content: flex-start;
+  }
+
+  .presensi-actions .btn-checkout {
+    width: auto;
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .presensi-card__body {
+    padding: 16px;
+  }
+
+  .presensi-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .presensi-actions .btn-checkout {
+    width: 100%;
+    min-width: 0;
+  }
+}

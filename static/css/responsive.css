@@ -1,0 +1,987 @@
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+   SISTEM INFORMASI PENGGAJIAN KONVEKSI MITRA JAYA
+
+   Teknologi:
+   - Go
+   - HTML Template
+   - CSS
+
+   Burger menu menggunakan checkbox CSS.
+   Tidak membutuhkan JavaScript.
+   ===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL LAYOUT
+   ===================================================== */
+
+.page-admin,
+.page-portal,
+.page-login {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-header,
+.portal-header,
+.admin-shell,
+.portal-body,
+.app-footer {
+    width: 100%;
+    max-width: none;
+}
+
+.admin-header__inner,
+.portal-header__inner {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(12px, 2.4vw, 40px);
+}
+
+.admin-shell,
+.portal-body {
+    margin-inline: 0;
+    min-width: 0;
+}
+
+.admin-sidebar,
+.portal-sidebar {
+    flex: 0 0 256px;
+    min-width: 0;
+}
+
+.admin-content-col,
+.admin-main,
+.portal-main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   2. CONTENT RESPONSIVENESS
+   ===================================================== */
+
+.admin-main > *,
+.portal-main > *,
+.admin-main .card,
+.portal-main .card,
+.admin-main .admin-card,
+.portal-main .admin-card,
+.integration-shortcut,
+.dash-kpi,
+.info-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   3. RESPONSIVE TABLE
+   ===================================================== */
+
+.admin-main .admin-table-wrap,
+.admin-main .integration-table-wrap,
+.portal-main .integration-table-wrap,
+.admin-main .table-responsive,
+.portal-main .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.integration-table {
+    width: 100%;
+    min-width: 720px;
+}
+
+.integration-table--compact {
+    min-width: 520px;
+}
+
+.integration-table--details {
+    min-width: 0;
+}
+
+
+/* =====================================================
+   4. RESPONSIVE ADMIN FORM
+   ===================================================== */
+
+.admin-main .card > form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    min-width: 0;
+}
+
+.admin-main .card > form > label,
+.admin-main .card > form > div {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.admin-main .card > form > div:last-child {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-main .card > form input,
+.admin-main .card > form select,
+.admin-main .card > form textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   5. BURGER MENU - CSS ONLY
+   Berlaku untuk admin dan pekerja.
+   ===================================================== */
+
+/* Checkbox disembunyikan secara visual,
+   tetapi tetap dapat diakses melalui label. */
+
+.sidebar-nav-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Tombol burger disembunyikan pada desktop. */
+
+.sidebar-nav-toggle-button {
+    display: none;
+}
+
+/* Panel navigasi selalu terlihat pada desktop. */
+
+.admin-nav-panel,
+.portal-nav-panel {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   6. DESKTOP - MINIMUM 901PX
+   Sidebar tetap vertikal.
+   ===================================================== */
+
+@media (min-width: 901px) {
+
+    .admin-sidebar,
+    .portal-sidebar {
+        flex: 0 0 256px;
+    }
+
+    .sidebar-nav-toggle-button {
+        display: none !important;
+    }
+
+    .admin-nav-panel,
+    .portal-nav-panel {
+        display: block !important;
+    }
+
+    .admin-sidebar__navigation,
+    .portal-sidebar__navigation {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* =====================================================
+   7. TABLET - MAKSIMUM 900PX
+
+   Menu tertutup secara default.
+   Klik burger untuk membuka navigasi.
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+    /* Layout utama */
+
+    .admin-shell,
+    .portal-body {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Sidebar */
+
+    .admin-sidebar,
+    .portal-sidebar {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+        padding: 12px 16px;
+    }
+
+    .admin-sidebar__navigation,
+    .portal-sidebar__navigation {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Tombol burger */
+
+    .sidebar-nav-toggle-button {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 15px;
+
+        background: #ffffff;
+        border: 1px solid #dce5f0;
+        border-radius: 10px;
+
+        color: #102b46;
+        font-size: 13px;
+        font-weight: 700;
+
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+
+        transition:
+            background 150ms ease,
+            border-color 150ms ease;
+    }
+
+    .sidebar-nav-toggle-button:hover {
+        background: #f8fafc;
+        border-color: #b9cce2;
+    }
+
+    .sidebar-nav-toggle-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        font-size: 19px;
+        line-height: 1;
+    }
+
+    .sidebar-nav-toggle-chevron {
+        margin-left: auto;
+        font-size: 19px;
+        line-height: 1;
+        transition: transform 180ms ease;
+    }
+
+    /* Indikator keyboard */
+
+    #admin-nav-toggle:focus-visible + .sidebar-nav-toggle-button,
+    #portal-nav-toggle:focus-visible + .sidebar-nav-toggle-button {
+        outline: 3px solid #80b4ed;
+        outline-offset: 3px;
+    }
+
+    /* Chevron berputar ketika menu terbuka */
+
+    #admin-nav-toggle:checked + .sidebar-nav-toggle-button
+    .sidebar-nav-toggle-chevron,
+
+    #portal-nav-toggle:checked + .sidebar-nav-toggle-button
+    .sidebar-nav-toggle-chevron {
+        transform: rotate(180deg);
+    }
+
+    /* Panel admin dan pekerja tertutup secara default */
+
+    .admin-nav-panel,
+    .portal-nav-panel {
+        display: none;
+        width: 100%;
+        min-width: 0;
+
+        margin-top: 10px;
+        padding: 12px;
+
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+
+        box-shadow: 0 3px 12px rgba(15, 41, 66, 0.05);
+    }
+
+    /* Admin membuka menu */
+
+    #admin-nav-toggle:checked ~ .admin-nav-panel {
+        display: block;
+    }
+
+    /* Pekerja membuka menu */
+
+    #portal-nav-toggle:checked ~ .portal-nav-panel {
+        display: block;
+    }
+
+    /* Label kelompok navigasi admin */
+
+    .admin-sidebar__section {
+        display: block;
+        padding: 4px 2px 8px;
+        font-size: 10px;
+    }
+
+    .admin-sidebar__section--reports {
+        margin-top: 14px;
+    }
+
+    /* Navigasi tablet: 3 kolom */
+
+    .admin-nav,
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        width: 100%;
+        min-width: 0;
+
+        gap: 8px;
+        padding: 0;
+
+        overflow: visible;
+    }
+
+    /* Item navigasi */
+
+    .admin-nav__link,
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+
+        flex: initial;
+
+        padding: 9px 10px;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        font-size: 12px;
+        line-height: 1.4;
+
+        gap: 8px;
+    }
+
+    .admin-nav__link > svg,
+    .sidebar-link > svg {
+        flex: 0 0 auto;
+    }
+
+    .admin-nav__link > span:last-child,
+    .sidebar-link > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-nav__link--active,
+    .sidebar-link--active {
+        min-width: 0;
+    }
+
+    /* Footer sidebar disembunyikan */
+
+    .admin-sidebar__footer,
+    .sidebar-bottom,
+    .sidebar-support {
+        display: none;
+    }
+
+    /* Area konten */
+
+    .admin-content-col,
+    .admin-main,
+    .portal-main {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* =====================================================
+   8. SMARTPHONE - MAKSIMUM 640PX
+
+   Menu menggunakan 2 kolom ketika dibuka.
+   ===================================================== */
+
+@media (max-width: 640px) {
+
+    /* Konten utama */
+
+    .admin-main,
+    .portal-main {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+        gap: 18px;
+    }
+
+    /* Sidebar */
+
+    .admin-sidebar,
+    .portal-sidebar {
+        width: 100%;
+        padding: 10px 12px;
+    }
+
+    /* Panel menu */
+
+    .admin-nav-panel,
+    .portal-nav-panel {
+        padding: 10px;
+    }
+
+    /* Grid navigasi 2 kolom */
+
+    .admin-nav,
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    /* Link menu */
+
+    .admin-nav__link,
+    .sidebar-link {
+        width: 100%;
+        min-width: 0;
+        min-height: 43px;
+
+        padding: 9px;
+
+        font-size: 11px;
+        line-height: 1.4;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Header */
+
+    .admin-header__inner,
+    .portal-header__inner {
+        width: 100%;
+        padding-inline: 12px;
+        gap: 10px;
+    }
+
+    /* Informasi tambahan header */
+
+    .admin-brand__sub,
+    .portal-brand__subtitle,
+    .admin-session-pill,
+    .profile-link__label {
+        display: none;
+    }
+
+    /* Dashboard */
+
+    .integration-shortcuts,
+    .integration-form-grid,
+    .dash-kpi-grid,
+    .dashboard-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Card */
+
+    .admin-main .card {
+        padding: 16px;
+    }
+
+    /* Form admin */
+
+    .admin-main .card > form > label,
+    .admin-main .card > form > div:not(:last-child) {
+        flex-basis: 100%;
+    }
+}
+
+
+/* =====================================================
+   9. SMARTPHONE KECIL - MAKSIMUM 380PX
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+    /* Header admin */
+
+    .admin-header__inner {
+        padding-inline: 10px;
+        gap: 8px;
+    }
+
+    .admin-brand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .admin-brand__logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .admin-brand__top span {
+        display: none;
+    }
+
+    .admin-header__actions {
+        gap: 0;
+    }
+
+    .admin-logout-btn {
+        padding-inline: 10px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+    }
+
+    /* Header pekerja */
+
+    .portal-header__inner {
+        padding-inline: 10px;
+        gap: 8px;
+    }
+
+    .portal-brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .portal-brand__logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .portal-brand__text {
+        min-width: 0;
+    }
+
+    .portal-brand__title {
+        max-width: clamp(88px, calc(100vw - 230px), 112px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .portal-user-actions {
+        flex: 0 0 auto;
+        gap: 8px;
+    }
+
+    .profile-link__avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .btn-logout {
+        height: 28px;
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    /* Navigasi 2 kolom */
+
+    .admin-nav,
+    .sidebar-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .admin-nav__link,
+    .sidebar-link {
+        min-width: 0;
+        padding: 8px;
+        font-size: 10px;
+        line-height: 1.35;
+        gap: 6px;
+    }
+}
+
+
+/* =====================================================
+   10. PREVENT HORIZONTAL OVERFLOW
+   ===================================================== */
+
+.admin-main,
+.portal-main,
+.admin-content-col,
+.admin-sidebar,
+.portal-sidebar,
+.admin-sidebar__navigation,
+.portal-sidebar__navigation {
+    box-sizing: border-box;
+}
+
+.admin-nav *,
+.sidebar-nav * {
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   11. ACCESSIBILITY
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-nav-toggle-button,
+    .sidebar-nav-toggle-chevron {
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   UNIFIED RESPONSIVE CANVAS
+   Admin and Worker share the same spacing and breakpoints.
+   ===================================================== */
+
+@media (max-width: 900px) {
+    .admin-main,
+    .portal-main {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .admin-sidebar,
+    .portal-sidebar {
+        background: var(--white);
+        border-right: 0;
+        border-bottom: 1px solid var(--border-default);
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-main,
+    .portal-main {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .page-admin .admin-main h1,
+    .page-portal .portal-main h1 {
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .page-admin .admin-main .card,
+    .page-portal .portal-main .card,
+    .page-admin .admin-main .admin-card,
+    .page-portal .portal-main .admin-card {
+        border-radius: 10px;
+    }
+}
+
+
+/* ==========================================================
+   KOREKSI GAJI - FORM ADMINISTRASI
+   Override aturan form global agar layout tetap konsisten.
+   ========================================================== */
+
+.admin-main .card > form.koreksi-form {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 22px;
+}
+
+/* Heading informasi */
+.admin-main .card > form.koreksi-form > .koreksi-form__intro {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.koreksi-form__intro h3 {
+    margin: 0 0 5px;
+    color: #0f2942;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.koreksi-form__intro p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Grid input */
+.admin-main .card > form.koreksi-form > .koreksi-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-main .card > form.koreksi-form .koreksi-form__field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.koreksi-form__field > span {
+    color: #334155;
+}
+
+.koreksi-form__field > span small {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.admin-main .card > form.koreksi-form .koreksi-form__field input,
+.admin-main .card > form.koreksi-form .koreksi-form__field select,
+.admin-main .card > form.koreksi-form .koreksi-form__field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.admin-main .card > form.koreksi-form .koreksi-form__field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.admin-main .card > form.koreksi-form .koreksi-form__field--full {
+    grid-column: 1 / -1;
+}
+
+.koreksi-form__hint {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* Tombol aksi */
+.admin-main .card > form.koreksi-form > .koreksi-form__actions {
+    display: flex;
+    flex: initial;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.koreksi-form__back {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155 !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.koreksi-form__back:hover {
+    background: #f8fafc;
+}
+
+/* Responsif */
+@media (max-width: 760px) {
+    .admin-main .card > form.koreksi-form > .koreksi-form__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .admin-main .card > form.koreksi-form
+    .koreksi-form__field--full {
+        grid-column: auto;
+    }
+
+    .admin-main .card > form.koreksi-form > .koreksi-form__actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .koreksi-form__actions .btn,
+    .koreksi-form__actions .koreksi-form__back {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ==========================================================
+   FIX: KOREKSI FORM - MENCEGAH FLEX GROW BERLEBIHAN
+   ========================================================== */
+
+.admin-main .card > form.koreksi-form > .koreksi-form__intro,
+.admin-main .card > form.koreksi-form > .koreksi-form__grid,
+.admin-main .card > form.koreksi-form > .koreksi-form__actions {
+    flex: 0 0 auto;
+    min-height: 0;
+}
+
+/* Intro mengikuti tinggi konten */
+.admin-main .card > form.koreksi-form > .koreksi-form__intro {
+    height: auto;
+}
+
+/* Grid tidak mengambil ruang vertikal berlebihan */
+.admin-main .card > form.koreksi-form > .koreksi-form__grid {
+    height: auto;
+    align-self: stretch;
+}
+
+/* Area tombol mengikuti konten */
+.admin-main .card > form.koreksi-form > .koreksi-form__actions {
+    height: auto;
+}
+
+
+/* =====================================================
+   GLOBAL STICKY NAVIGATION
+   Header tetap di atas dan sidebar tidak ikut scroll konten.
+   Berlaku untuk portal admin dan pekerja.
+   ===================================================== */
+
+.admin-header,
+.portal-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Desktop: sidebar menjadi panel navigasi yang tetap terlihat. */
+@media (min-width: 901px) {
+    .admin-sidebar,
+    .portal-sidebar {
+        position: sticky;
+        top: 64px;
+        align-self: flex-start;
+        box-sizing: border-box;
+        height: calc(100vh - 64px);
+        max-height: calc(100vh - 64px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        z-index: 40;
+    }
+
+    .admin-content-col {
+        min-height: calc(100vh - 64px);
+        min-width: 0;
+    }
+}
+
+/* Tablet dan ponsel: menu navigasi ringkas tetap berada di bawah header. */
+@media (max-width: 900px) {
+    .admin-sidebar,
+    .portal-sidebar {
+        position: sticky;
+        top: 64px;
+        align-self: stretch;
+        z-index: 40;
+        max-height: calc(100vh - 64px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #ffffff;
+    }
+}
+
+/* =====================================================
+   JADWAL FORM — FIX JARAK VERTIKAL BERLEBIHAN
+   Aturan form global memberi flex-basis 260px pada setiap div
+   anak langsung. Override khusus form jadwal agar tinggi
+   setiap bagian mengikuti kontennya.
+   ===================================================== */
+
+.admin-main .card > form.jadwal-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.admin-main .card > form.jadwal-form > .jadwal-form-field,
+.admin-main .card > form.jadwal-form > .jadwal-form-grid,
+.admin-main .card > form.jadwal-form > .jadwal-form-actions {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: auto;
+}
+
+.admin-main .card > form.jadwal-form > .jadwal-form-grid {
+    gap: 16px;
+    align-items: start;
+}
+
+.admin-main .card > form.jadwal-form .jadwal-form-field {
+    gap: 6px;
+}
+
+.admin-main .card > form.jadwal-form > .jadwal-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding-top: 14px;
+}

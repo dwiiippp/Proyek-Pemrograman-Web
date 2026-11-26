@@ -1,0 +1,71 @@
+{{define "content"}}
+
+<div class="card upah-form-page">
+
+  <div class="upah-form-heading">
+    <h2>{{.Title}}</h2>
+    <p>Tambahkan riwayat perubahan nominal upah pekerja.</p>
+  </div>
+
+  <form
+    method="POST"
+    action="/admin/pekerja/{{.Data.PekerjaID}}/upah"
+    class="upah-form"
+  >
+
+    <div class="upah-form-grid">
+
+      <div class="form-group">
+        <label for="nominal_gaji">Nominal Gaji (Rp)</label>
+        <input
+          type="number"
+          id="nominal_gaji"
+          name="nominal_gaji"
+          min="0.01"
+          step="0.01"
+          placeholder="Contoh: 3500000"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="tanggal_berlaku">Tanggal Berlaku</label>
+        <input
+          type="date"
+          id="tanggal_berlaku"
+          name="tanggal_berlaku"
+          required
+        >
+      </div>
+
+    </div>
+
+    <div class="upah-form-actions">
+
+      <button
+        type="submit"
+        class="worker-button worker-button--primary"
+      >
+        Simpan Riwayat Upah
+      </button>
+
+      <a
+        href="/admin/pekerja/{{.Data.PekerjaID}}/upah"
+        class="worker-button worker-button--secondary"
+      >
+        Batal
+      </a>
+
+    </div>
+
+    <p class="upah-form-note">
+      <span>Catatan:</span>
+      Menyimpan perubahan upah akan membuat riwayat baru.
+      Data upah sebelumnya tidak akan dihapus atau ditimpa.
+    </p>
+
+  </form>
+
+</div>
+
+{{end}}

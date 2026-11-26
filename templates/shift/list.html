@@ -1,0 +1,151 @@
+{{define "content"}}
+
+<div class="shift-page">
+
+  <header class="shift-page-head">
+    <div class="shift-page-head__content">
+      <h1>{{.Title}}</h1>
+      <p>Kelola shift kerja dan pengaturan jam operasional pekerja.</p>
+    </div>
+
+    <a href="/admin/shift/baru"
+       class="shift-button shift-button--primary shift-add-button">
+      <span aria-hidden="true">+</span>
+      Tambah Shift
+    </a>
+  </header>
+
+  <section class="card shift-list-card">
+
+    <div class="shift-section-head">
+      <div>
+        <h2>Daftar Shift Kerja</h2>
+        <p>Informasi nama shift, jam masuk, dan jam keluar.</p>
+      </div>
+
+      <span class="shift-count">
+        {{len .Data.Shifts}} shift
+      </span>
+    </div>
+
+    {{if .Data.Shifts}}
+
+    <div class="integration-table-wrap shift-table-wrap">
+
+      <table class="integration-table shift-table">
+
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            <th scope="col">Nama Shift</th>
+            <th scope="col">Jam Masuk</th>
+            <th scope="col">Jam Keluar</th>
+            <th scope="col">Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {{range $index, $shift := .Data.Shifts}}
+
+          <tr>
+
+            <td data-label="No">
+              {{$index}}
+            </td>
+
+            <td data-label="Nama Shift">
+              <strong class="shift-name">
+                {{$shift.NamaShift}}
+              </strong>
+            </td>
+
+            <td data-label="Jam Masuk">
+              <span class="shift-time">
+                {{$shift.JamMasuk}}
+              </span>
+            </td>
+
+            <td data-label="Jam Keluar">
+              <span class="shift-time">
+                {{$shift.JamKeluar}}
+              </span>
+            </td>
+
+            <td data-label="Aksi">
+
+              <div class="shift-actions">
+
+                <a href="/admin/shift/{{$shift.ID}}/edit"
+                   class="shift-action-button shift-action-button--edit">
+                  Edit
+                </a>
+
+                <details class="shift-delete">
+
+                  <summary class="shift-action-button shift-action-button--delete">
+                    Hapus
+                  </summary>
+
+                  <form
+                    method="POST"
+                    action="/admin/shift/{{$shift.ID}}/hapus"
+                    class="shift-delete-form"
+                  >
+
+                    <label class="shift-delete-confirm">
+                      <input type="checkbox" required>
+                      <span>Saya yakin ingin menghapus shift ini.</span>
+                    </label>
+
+                    <button type="submit"
+                            class="shift-action-button shift-action-button--delete-confirm">
+                      Ya, Hapus
+                    </button>
+
+                  </form>
+
+                </details>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+          {{end}}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    {{else}}
+
+    <div class="shift-empty">
+
+      <span class="shift-empty__icon" aria-hidden="true">
+        ◷
+      </span>
+
+      <strong>Belum Ada Data Shift</strong>
+
+      <p>
+        Data shift kerja yang dibuat akan ditampilkan di sini.
+      </p>
+
+      <a href="/admin/shift/baru"
+         class="shift-button shift-button--primary">
+        + Tambah Shift
+      </a>
+
+    </div>
+
+    {{end}}
+
+  </section>
+
+</div>
+
+{{end}}

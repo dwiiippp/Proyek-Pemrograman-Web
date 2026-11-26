@@ -1,0 +1,25 @@
+{{define "content"}}
+<div class="card">
+  <h2>{{.Title}}</h2>
+  <p>Rekap jumlah dan total kasbon serta sisa kasbon aktif per pekerja.</p>
+</div>
+<div class="card">
+  {{if .Data.Rekap}}
+  <div class="integration-table-wrap">
+  <table class="integration-table">
+    <thead><tr><th>Pekerja</th><th>NIK</th><th>Jumlah kasbon</th><th>Total nominal</th><th>Sisa kasbon aktif</th></tr></thead>
+    <tbody>
+      {{range .Data.Rekap}}
+      <tr>
+        <td>{{.NamaPekerja}}</td><td>{{.NIK}}</td><td>{{.Jumlah}}</td>
+        <td>{{rupiah .Total}}</td><td>{{rupiah .Sisa}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+  {{else}}
+  <p>Belum ada data kasbon untuk direkap.</p>
+  {{end}}
+</div>
+{{end}}

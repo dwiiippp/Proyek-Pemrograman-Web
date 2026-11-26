@@ -1,0 +1,33 @@
+{{define "content"}}
+<header class="kasbon-head">
+  <div class="kasbon-head__title-group">
+    <p class="kasbon-breadcrumb">PORTAL ADMIN / <span class="kasbon-breadcrumb__active">KASBON</span></p>
+    <h1 class="kasbon-title">Data Kasbon Pekerja</h1>
+    <p class="kasbon-subtitle">Pantau nominal pengajuan, sisa kasbon, dan status pembayaran pekerja.</p>
+  </div>
+  <div class="kasbon-head__actions"><a class="btn-admin btn-admin--soft" href="/admin/laporan/kasbon">Lihat Rekap Kasbon</a></div>
+</header>
+<section class="admin-card kasbon-table-card">
+  <div class="admin-card__header"><div><h2 class="admin-card__title">Daftar Pengajuan Kasbon</h2><p class="admin-card__subtitle">Data ditampilkan sesuai catatan kasbon yang tersimpan di sistem.</p></div></div>
+  {{if .Data.Kasbon}}
+  <div class="admin-table-wrap">
+    <table class="admin-table kasbon-table">
+      <thead><tr><th>Tanggal Pengajuan</th><th>Pekerja</th><th>NIK</th><th>Nominal</th><th>Sisa Kasbon</th><th>Status</th><th>Keterangan</th></tr></thead>
+      <tbody>{{range .Data.Kasbon}}
+        <tr>
+          <td>{{tanggal .TanggalPengajuan}}</td>
+          <td><strong>{{.NamaPekerja}}</strong><div class="worker-meta">ID pekerja #{{.PekerjaID}}</div></td>
+          <td>{{.NIK}}</td>
+          <td class="money-strong">{{rupiah .Nominal}}</td>
+          <td>{{rupiah .Sisa}}</td>
+          <td>{{if eq .Status "lunas"}}<span class="integration-status integration-status--ok">{{.Status}}</span>{{else if eq .Status "aktif"}}<span class="integration-status integration-status--wait">{{.Status}}</span>{{else}}<span class="integration-status">{{.Status}}</span>{{end}}</td>
+          <td>{{if .Keterangan.Valid}}{{.Keterangan.String}}{{else}}-{{end}}</td>
+        </tr>
+      {{end}}</tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="integration-empty">Belum ada data kasbon.</div>
+  {{end}}
+</section>
+{{end}}
