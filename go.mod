@@ -7,5 +7,3 @@ require (
 	github.com/shopspring/decimal v1.4.0
 	golang.org/x/crypto v0.31.0
 )
-
-require filippo.io/edwards25519 v1.1.0 // indirect
