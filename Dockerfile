@@ -24,13 +24,9 @@ WORKDIR /app
 COPY --from=builder /app/server .
 COPY --from=builder /app/templates ./templates
 COPY --from=builder /app/static ./static
-COPY --from=builder /app/db ./db
-COPY docker-entrypoint.sh .
-
-RUN chmod +x docker-entrypoint.sh
 
 # Expose port
 EXPOSE 8080
 
 # Run
-ENTRYPOINT ["./docker-entrypoint.sh"]
+CMD ["./server"]
