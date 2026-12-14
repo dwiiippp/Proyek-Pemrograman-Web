@@ -6,6 +6,8 @@ import (
 )
 
 func InitSchema(db *sql.DB) error {
+	log.Println("[Migration] InitSchema called")
+	
 	schema := `
 -- Drop tables if exists
 DROP TABLE IF EXISTS koreksi_gaji, potongan_kasbon_gaji, gaji, periode_gaji, kasbon,
