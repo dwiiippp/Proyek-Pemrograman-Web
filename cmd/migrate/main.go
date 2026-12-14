@@ -1,9 +1,7 @@
 package main
 
 import (
-	"database/sql"
 	"log"
-	"os"
 
 	"penggajian/internal/config"
 	"penggajian/internal/migration"
