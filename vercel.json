@@ -13,7 +13,7 @@
     },
     {
       "src": "/(.*)",
-      "dest": "https://your-railway-backend.railway.app/$1"
+      "dest": "https://cooperative-vision-production-52759d33.up.railway.app/$1"
     }
   ]
 }
