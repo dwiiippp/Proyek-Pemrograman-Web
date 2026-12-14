@@ -17,6 +17,7 @@ import (
 	"penggajian/internal/config"
 	"penggajian/internal/handler"
 	"penggajian/internal/middleware"
+	"penggajian/internal/service"
 )
 
 func main() {
@@ -39,6 +40,10 @@ func main() {
 		Sessions: middleware.NewSessionManager(db, cfg.CookieSecure),
 		Cfg:      cfg,
 	}
+
+	// Start auto-validation service (runs every 15 minutes)
+	autoValidate := service.NewAutoValidateService(db)
+	go autoValidate.Run(context.Background(), 15*time.Minute)
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
