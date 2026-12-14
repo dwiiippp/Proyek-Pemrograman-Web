@@ -1,1 +1,1 @@
-web: ./server
+web: sh ./docker-entrypoint.sh
