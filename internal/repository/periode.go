@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/go-sql-driver/mysql"
+	"github.com/lib/pq"
 	"github.com/shopspring/decimal"
 
 	"penggajian/internal/model"
@@ -90,8 +90,8 @@ func (r *PeriodeRepository) Buat(ctx context.Context, periode model.PeriodeGaji)
 		tanggalPembayaran,
 	)
 	if err != nil {
-		var mysqlErr *mysql.MySQLError
-		if errors.As(err, &mysqlErr) && mysqlErr.Number == 1062 {
+		var pqErr *pq.Error
+		if errors.As(err, &pqErr) && pqErr.Code == "23505" {
 			return 0, ErrPeriodeDuplikat
 		}
 		return 0, err

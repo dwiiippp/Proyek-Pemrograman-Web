@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/go-sql-driver/mysql"
+	"github.com/lib/pq"
 )
 
 // Tabel: jadwal_kerja (tulis)
@@ -55,8 +55,8 @@ func mapJadwalDBError(err error) error {
 		return nil
 	}
 
-	var mysqlErr *mysql.MySQLError
-	if errors.As(err, &mysqlErr) && mysqlErr.Number == 1062 {
+	var pqErr *pq.Error
+	if errors.As(err, &pqErr) && pqErr.Code == "23505" {
 		return ErrJadwalDuplikat
 	}
 

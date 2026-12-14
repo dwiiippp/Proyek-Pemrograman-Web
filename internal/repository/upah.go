@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/go-sql-driver/mysql"
+	"github.com/lib/pq"
 )
 
 var ErrDuplicateUpah = errors.New("tanggal berlaku upah sudah digunakan")
@@ -77,9 +77,9 @@ func (r *UpahRepository) Create(ctx context.Context, input CreateUpahParams) err
 	)
 
 	if err != nil {
-		var mysqlErr *mysql.MySQLError
+		var pqErr *pq.Error
 
-		if errors.As(err, &mysqlErr) && mysqlErr.Number == 1062 {
+		if errors.As(err, &pqErr) && pqErr.Code == "23505" {
 			return ErrDuplicateUpah
 		}
 

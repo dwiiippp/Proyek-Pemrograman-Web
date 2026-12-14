@@ -5,12 +5,12 @@ import (
 	"database/sql"
 	"time"
 
-	_ "github.com/go-sql-driver/mysql" // driver MySQL
+	_ "github.com/lib/pq" // driver PostgreSQL
 )
 
-// OpenDB membuka pool koneksi MySQL dan memastikan database bisa dijangkau.
+// OpenDB membuka pool koneksi PostgreSQL dan memastikan database bisa dijangkau.
 func OpenDB(cfg Config) (*sql.DB, error) {
-	db, err := sql.Open("mysql", cfg.DSN())
+	db, err := sql.Open("postgres", cfg.DSN())
 	if err != nil {
 		return nil, err
 	}
