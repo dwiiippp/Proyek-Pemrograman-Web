@@ -36,7 +36,7 @@ func (c Config) DSN() string {
 	if sslmode == "" {
 		sslmode = "require"
 	}
-	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?sslmode=%s",
+	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?sslmode=%s&connect_timeout=10&keepalives=1&keepalives_idle=30",
 		c.DBUser, c.DBPass, c.DBHost, c.DBPort, c.DBName, sslmode)
 }
 
