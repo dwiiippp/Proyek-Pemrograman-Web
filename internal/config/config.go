@@ -15,11 +15,12 @@ type Config struct {
 	AppEnv string
 	Port   string
 
-	DBHost string
-	DBPort string
-	DBUser string
-	DBPass string
-	DBName string
+	DBHost    string
+	DBPort    string
+	DBUser    string
+	DBPass    string
+	DBName    string
+	DBSSLMode string
 
 	// DevAutoLoginRole ("admin" / "pekerja") melewati login saat development
 	// agar tiap anggota bisa menguji halamannya tanpa menunggu modul Auth selesai.
@@ -31,8 +32,12 @@ type Config struct {
 func (c Config) IsDev() bool { return c.AppEnv == "development" }
 
 func (c Config) DSN() string {
-	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?sslmode=require",
-		c.DBUser, c.DBPass, c.DBHost, c.DBPort, c.DBName)
+	sslmode := c.DBSSLMode
+	if sslmode == "" {
+		sslmode = "require"
+	}
+	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?sslmode=%s",
+		c.DBUser, c.DBPass, c.DBHost, c.DBPort, c.DBName, sslmode)
 }
 
 func Load() Config {
