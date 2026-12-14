@@ -22,6 +22,7 @@ import (
 )
 
 func main() {
+	log.Println("[STARTUP]", time.Now().Format(time.RFC3339), "Starting server...")
 	cfg := config.Load()
 
 	db, err := config.OpenDB(cfg)
