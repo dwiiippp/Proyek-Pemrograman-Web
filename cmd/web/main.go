@@ -17,6 +17,7 @@ import (
 	"penggajian/internal/config"
 	"penggajian/internal/handler"
 	"penggajian/internal/middleware"
+	"penggajian/internal/migration"
 	"penggajian/internal/service"
 )
 
@@ -28,6 +29,11 @@ func main() {
 		log.Fatalf("gagal koneksi database: %v", err)
 	}
 	defer db.Close()
+
+	// Run schema migration
+	if err := migration.InitSchema(db); err != nil {
+		log.Fatalf("gagal inisialisasi schema: %v", err)
+	}
 
 	render, err := handler.NewRenderer("templates", cfg.IsDev())
 	if err != nil {
