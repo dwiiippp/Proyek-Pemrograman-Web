@@ -31,7 +31,7 @@ type Config struct {
 func (c Config) IsDev() bool { return c.AppEnv == "development" }
 
 func (c Config) DSN() string {
-	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?parseTime=true&loc=Local&charset=utf8mb4",
+	return fmt.Sprintf("postgresql://%s:%s@%s:%s/%s?sslmode=require",
 		c.DBUser, c.DBPass, c.DBHost, c.DBPort, c.DBName)
 }
 
