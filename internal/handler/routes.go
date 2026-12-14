@@ -6,6 +6,7 @@ import (
 
 	"penggajian/internal/config"
 	"penggajian/internal/middleware"
+	"penggajian/internal/migration"
 	"penggajian/internal/model"
 )
 
@@ -42,6 +43,15 @@ func Routes(d Deps) http.Handler {
 	}
 
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	// Migration endpoint - runs schema migration once
+	mux.HandleFunc("POST /api/migrate", func(w http.ResponseWriter, r *http.Request) {
+		if err := migration.InitSchema(d.DB); err != nil {
+			http.Error(w, "Migration failed: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.Write([]byte("Migration successful"))
+	})
 
 	modules := []Module{
 		// ===== Anggota 1 =====
