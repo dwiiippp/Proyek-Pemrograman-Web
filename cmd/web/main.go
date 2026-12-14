@@ -31,9 +31,11 @@ func main() {
 	defer db.Close()
 
 	// Run schema migration
+	log.Println("[DEBUG] Starting schema migration...")
 	if err := migration.InitSchema(db); err != nil {
 		log.Fatalf("gagal inisialisasi schema: %v", err)
 	}
+	log.Println("[DEBUG] Schema migration completed")
 
 	render, err := handler.NewRenderer("templates", cfg.IsDev())
 	if err != nil {
